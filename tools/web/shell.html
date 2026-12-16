@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b0f14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Nav-Bharat 3D — WebGL</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;overflow:hidden;background:#0b0f14;color:#e8eef5;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif}
+  #c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+  .panel{position:fixed;background:rgba(17,22,30,.88);border:1px solid rgba(70,86,106,.55);
+    border-radius:14px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  #top{top:calc(8px + env(safe-area-inset-top));left:8px;right:8px;display:flex;gap:8px;
+    align-items:center;padding:8px 10px;z-index:10}
+  #bc{flex:1;font-size:13px;font-weight:600;letter-spacing:.2px;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis}
+  #tod{font-family:ui-monospace,Menlo,monospace;font-size:10px;color:#f59e0b;letter-spacing:.6px}
+  button{background:rgba(30,40,52,.95);color:#dbe6f2;border:1px solid rgba(80,98,120,.6);
+    border-radius:10px;padding:8px 11px;font-size:12px;font-weight:600;font-family:inherit}
+  button:active{background:rgba(48,64,82,.95)}
+  #todbtn{font-size:10px;padding:7px 9px;color:#f59e0b;border-color:rgba(245,158,11,.45)}
+  #side{top:calc(62px + env(safe-area-inset-top));right:8px;width:min(46vw,220px);
+    max-height:44vh;overflow:auto;padding:8px;z-index:9}
+  .row{display:flex;align-items:center;gap:7px;padding:7px 6px;border-radius:8px;font-size:11.5px}
+  .row.sel{background:rgba(74,158,237,.18);outline:1px solid rgba(74,158,237,.5)}
+  .dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
+  .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sev{font-family:ui-monospace,Menlo,monospace;font-size:10px;color:#8fa2b8}
+  .ok{color:#34c77b;font-size:9.5px;font-family:ui-monospace,monospace}
+  .bad{color:#ef4444}
+  .good{color:#34c77b}
+  .hint{font-size:11px;color:#8fa2b8;line-height:1.5;padding:6px}
+  #bottom{left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));
+    max-height:38vh;overflow:auto;z-index:9;padding:8px}
+  #tabs{display:flex;gap:6px;margin-bottom:8px}
+  #tabs button{flex:1;font-size:10.5px;padding:7px;letter-spacing:.4px}
+  #tabs button.on{background:rgba(74,158,237,.22);border-color:rgba(74,158,237,.65);color:#fff}
+  .chh{font-family:ui-monospace,Menlo,monospace;font-size:10px;color:#4a9eed;letter-spacing:.6px;margin-bottom:7px}
+  .ph{display:flex;gap:3px;flex-wrap:wrap;margin-bottom:8px}
+  .chip{font-family:ui-monospace,monospace;font-size:8.5px;padding:3px 5px;border-radius:5px;
+    background:rgba(40,52,66,.9);color:#7d8ea3;border:1px solid rgba(70,86,106,.5)}
+  .chip.on{background:rgba(74,158,237,.24);color:#cfe6ff;border-color:rgba(74,158,237,.65)}
+  .ba{font-family:ui-monospace,Menlo,monospace;font-size:12px;margin:4px 0 8px}
+  .kpis{display:flex;gap:6px;margin-bottom:8px}
+  .kpi{flex:1;background:rgba(28,36,46,.9);border:1px solid rgba(70,86,106,.45);
+    border-radius:9px;padding:6px}
+  .kk{font-family:ui-monospace,monospace;font-size:8px;color:#7d8ea3;letter-spacing:.4px}
+  .kv{font-size:17px;font-weight:700;margin-top:2px}
+  .kv.ok{color:#34c77b}.kv.bad{color:#ef4444}
+  .lg{margin-top:2px}
+  .lrow{display:flex;gap:6px;font-family:ui-monospace,monospace;font-size:9.5px;
+    padding:3px 0;border-bottom:1px solid rgba(70,86,106,.25);color:#a9bacd}
+  .lrow span:first-child{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .badge{margin-top:8px;font-family:ui-monospace,monospace;font-size:9px;color:#ff9c9c;
+    background:rgba(70,20,24,.55);border:1px solid rgba(239,68,68,.45);border-radius:7px;
+    padding:5px 7px;text-align:center;letter-spacing:.4px}
+  #boot{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+    background:#0b0f14;z-index:50;flex-direction:column;gap:10px}
+  #boot h1{font-size:15px;margin:0;font-weight:600}
+  #boot p{font-size:11px;color:#7d8ea3;margin:0;font-family:ui-monospace,monospace}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="diag" style="display:none"></div>
+<div id="boot"><h1>Nav-Bharat 3D</h1><p>building relief…</p></div>
+
+<div id="top" class="panel">
+  <button id="back" aria-label="Back">←</button>
+  <div id="bc">India</div>
+  <div id="tod">GOLDEN HOUR</div>
+  <button id="todbtn" aria-label="Cycle lighting">LIGHT</button>
+</div>
+
+<div id="side" class="panel"><div id="list"></div></div>
+
+<div id="bottom" class="panel">
+  <div id="tabs">
+    <button id="tabchain" class="on">FIX CHAIN</button>
+    <button id="tabobs">OBSERVER</button>
+  </div>
+  <div id="chain"></div>
+  <div id="obsbody" style="display:none"></div>
+</div>
+
+<script>/*THREE*/</script>
+<script>window.__NB3D__=/*DATA*/;</script>
+<script>/*APP*/</script>
+<script>
+  // keep the first frame honest: hide the boot card only after the renderer has drawn once
+  requestAnimationFrame(function(){ setTimeout(function(){
+    var b=document.getElementById('boot'); if(b) b.style.display='none';
+  }, 120); });
+</script>
+</body>
+</html>
