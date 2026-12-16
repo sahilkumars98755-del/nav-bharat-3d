@@ -18,8 +18,7 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install numpy pillow
-          pip install tree_sitter tree_sitter_c_sharp
+          pip install numpy pillow tree_sitter tree_sitter_c_sharp
       - name: Pipeline smoke test (offline, dev resolution)
         run: python tools/tests/smoke_test.py
       - name: News classifier benchmark
@@ -32,23 +31,32 @@ jobs:
   unity-compile:
     name: Unity 6 URP compile
     runs-on: ubuntu-latest
-    # Needs a Unity licence in repo secrets. Without one this job is skipped rather than failed,
-    # so forks and PRs from contributors still get the Python checks.
-    if: ${{ secrets.UNITY_LICENSE != '' }}
+    # The Unity licence check lives in a step, not a job-level `if`: the `secrets` context is not
+    # available in jobs.<id>.if, and referencing it there makes GitHub reject the whole workflow
+    # (which is exactly how this job first failed, with 0 jobs started).
     steps:
       - uses: actions/checkout@v4
         with:
           lfs: true
-      - uses: actions/cache@v4
-        with:
-          path: unity/Library
-          key: Library-${{ hashFiles('unity/Assets/**', 'unity/Packages/**') }}
-          restore-keys: Library-
+      - name: Detect Unity licence secret
+        id: licence
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+        run: |
+          if [ -n "$UNITY_LICENSE" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+            echo "Unity licence present: the compile step will run."
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "No UNITY_LICENSE secret: skipping the compile step (not a failure)."
+          fi
       - name: Generate content needed to open the project
+        if: steps.licence.outputs.enabled == 'true'
         run: |
           python -m pip install numpy pillow
           python tools/pipeline.py --profile dev --offline --skip-textures
       - name: Compile
+        if: steps.licence.outputs.enabled == 'true'
         uses: game-ci/unity-builder@v4
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
