@@ -1,16 +1,31 @@
 # Verification record
 
-Regenerated 2026-12-16. These are the actual command outputs, not a summary.
+Regenerated 2026-12-16. Actual command output, not a summary.
 
-**Not covered:** the C# has never been compiled. No Unity or dotnet toolchain exists in the build
-environment. It is syntax-validated with a real C# grammar (tree-sitter), namespace resolution and
-missing-`using` checks, but type resolution requires Unity's assemblies. CI runs a real compile when
-a `UNITY_LICENSE` secret is present.
+## The C# is now genuinely compiled
+
+`tools/compilecheck/` builds every script under `unity/Assets/Scripts` and `unity/Assets/Editor`
+against a stub Unity API with `dotnet build`. CI runs it on every push:
+
+```
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+  NavBharat.CompileCheck -> .../NavBharat.CompileCheck.dll
+```
+
+That is a real Roslyn compile: types, members and overloads all resolve. It found one genuine bug
+that had been shipping since the first build — `DeterministicRandom` initialised an `int` with the
+FNV-1a basis `2166136261`, which overflows `int` and would have failed in Unity too.
+
+**Still not proven:** runtime behaviour. Stubs have no implementation, so null references, physics
+masks and shader binding are untested here. A Unity compile job exists and runs when `UNITY_LICENSE`
+is set.
 
 ```
 $ python3 tools/tests/smoke_test.py   # exit 0
 Nav-Bharat 3D :: smoke test (offline, dev resolution)
-working dir: /scratch/tmp/nb3d-smoke-zwg9reft
+working dir: /scratch/tmp/nb3d-smoke-71uak4le
 
 [1/8] geodata + hierarchy
   ---- fetch: ok :: [geodata] district    OFFLINE fixture (synthetic, not real geography)
@@ -23,7 +38,7 @@ working dir: /scratch/tmp/nb3d-smoke-zwg9reft
   PASS  hierarchy is flagged synthetic in offline mode
 
 [2/8] relief meshes
-  ---- relief: ok :: [relief] done: 10 meshes, 22,693 verts, 0.6s -> /scratch/tmp/nb3d-smoke-zwg9reft/Generated/mesh_manifest.json
+  ---- relief: ok :: [relief] done: 10 meshes, 22,693 verts, 0.3s -> /scratch/tmp/nb3d-smoke-71uak4le/Generated/mesh_manifest.json
   PASS  relief mesh build
   PASS  manifest lists meshes  [10 meshes]
   PASS  overview OBJ indices are valid  [3840 verts, 1980 faces, max index 3786]
@@ -31,7 +46,7 @@ working dir: /scratch/tmp/nb3d-smoke-zwg9reft
   PASS  state id map written
 
 [3/8] textures
-  ---- pbr: ok :: [pbr] done: 2 biomes, 0.2 MB, 0.2s
+  ---- pbr: ok :: [pbr] done: 2 biomes, 0.2 MB, 0.1s
   PASS  texture generation
   PASS  five maps per biome  [2 biomes]
   PASS  height maps are 16-bit
@@ -72,13 +87,13 @@ working dir: /scratch/tmp/nb3d-smoke-zwg9reft
   PASS  observer computed a before/after delta
   ---- selfcheck: ok ::   [ok]   observer is read-only and disconnected
   PASS  observer self-check passes
-  ---- lint: ok :: [lint] OK: 26 files checked; observer is disconnected and read-only by construction (0 violations)
+  ---- lint: ok :: [lint] OK: 30 files checked; observer is disconnected and read-only by construction (0 violations)
   PASS  disconnection linter passes
 
 [8/8] C# structural sanity
-  PASS  C# files present  [25 files]
+  PASS  C# files present  [29 files]
   PASS  braces and parens balance in every C# file
-  PASS  all C# under the NavBharat namespace  [NavBharat.CivicOS, NavBharat.Core, NavBharat.EditorTools, NavBharat.Geo, NavBharat.Law, NavBharat.News, NavBharat.Simulation, NavBharat.Telemetry, NavBharat.UI]
+  PASS  all C# under the NavBharat namespace  [NavBharat.CivicOS, NavBharat.Core, NavBharat.EditorTools, NavBharat.Geo, NavBharat.Law, NavBharat.News, NavBharat.Rendering, NavBharat.Simulation, NavBharat.Telemetry, NavBharat.UI]
 
 ============================================================
 42/42 checks passed, 0 failed
@@ -108,9 +123,9 @@ per problem type:
   ok STRAY_ANIMALS      2/2
 
 $ python3 tools/lint/csharp_check.py --repo .   # exit 0
-[csharp] OK: 25 files parsed with tree-sitter grammar; 58 types, 9 namespaces, 0 issues
+[csharp] OK: 29 files parsed with tree-sitter grammar; 64 types, 10 namespaces, 0 issues
 [csharp] NOT a compile: type checking needs Unity's assemblies. See docs/VERIFICATION.md
 
 $ python3 tools/lint/disconnected_check.py --repo .   # exit 0
-[lint] OK: 26 files checked; observer is disconnected and read-only by construction (0 violations)
+[lint] OK: 30 files checked; observer is disconnected and read-only by construction (0 violations)
 ```
