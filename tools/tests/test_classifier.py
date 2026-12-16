@@ -130,8 +130,15 @@ CASES = [
 
 
 def main() -> int:
-    gz = Gazetteer.from_hierarchy(TOOLS.parent / "unity" / "Assets" / "StreamingAssets" /
-                                 "hierarchy.json")
+    # hierarchy.json is a generated artifact and is not committed, so this benchmark must run
+    # without it: it tests the lexicon, not the geodata. Geo resolution is exercised separately by
+    # the pipeline smoke test, which builds its own hierarchy.
+    hierarchy = (TOOLS.parent / "unity" / "Assets" / "StreamingAssets" / "hierarchy.json")
+    if hierarchy.exists():
+        gz = Gazetteer.from_hierarchy(hierarchy)
+    else:
+        gz = Gazetteer()
+        print("note: hierarchy.json absent (generated artifact) -- running without geo resolution")
 
     tp = fp = tn = fn = 0
     failures = []
