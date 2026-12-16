@@ -561,7 +561,7 @@ namespace UnityEngine.Rendering
         public VolumeProfile sharedProfile { get; set; }
         public float weight { get; set; }
         public bool isGlobal { get; set; }
-        public int priority { get; set; }
+        public float priority { get; set; }
     }
 
     public static class RenderSettings
