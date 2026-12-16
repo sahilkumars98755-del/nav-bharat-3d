@@ -466,6 +466,8 @@ namespace UnityEngine
         public static bool Button(Rect r, string text) => false;
         public static bool Button(Rect r, GUIContent c) => false;
         public static void Box(Rect r, GUIContent c) { }
+        public static void Box(Rect r, GUIContent c, GUIStyle style) { }
+        public static void Box(Rect r, string text, GUIStyle style) { }
         public static void Box(Rect r, string text) { }
         public static void Label(Rect r, string text) { }
         public static void Label(Rect r, string text, GUIStyle style) { }
