@@ -348,6 +348,9 @@ namespace UnityEngine
         public void Clear() { }
         public void SetVertices(List<Vector3> v) { }
         public void SetTriangles(int[] t, int submesh) { }
+        public void SetUVs(int channel, List<Vector2> uvs) { }
+        public void SetUVs(int channel, List<Vector3> uvs) { }
+        public void SetNormals(List<Vector3> normals) { }
     }
 
     public class Material : Object
@@ -527,9 +530,88 @@ namespace UnityEngine
 namespace UnityEngine.Rendering
 {
     public enum IndexFormat { UInt16, UInt32 }
-    public class Volume : MonoBehaviour { public VolumeProfile profile { get; set; } public float weight { get; set; } }
-    public class VolumeProfile : ScriptableObject { }
-    public class VolumeComponent : ScriptableObject { public bool active { get; set; } }
+
+    public class VolumeParameter<T>
+    {
+        public T value;
+        public VolumeParameter() { }
+        public VolumeParameter(T v) { value = v; }
+    }
+    public class FloatParameter : VolumeParameter<float> { public FloatParameter(float v) : base(v) { } }
+    public class ClampedFloatParameter : VolumeParameter<float>
+    { public ClampedFloatParameter(float v, float min, float max) : base(v) { } }
+    public class MinFloatParameter : VolumeParameter<float> { public MinFloatParameter(float v, float min) : base(v) { } }
+    public class BoolParameter : VolumeParameter<bool> { public BoolParameter(bool v) : base(v) { } }
+    public class ColorParameter : VolumeParameter<Color> { public ColorParameter(Color c) : base(c) { } }
+    public class Vector2Parameter : VolumeParameter<Vector2> { public Vector2Parameter(Vector2 v) : base(v) { } }
+    public class Vector3Parameter : VolumeParameter<Vector3> { public Vector3Parameter(Vector3 v) : base(v) { } }
+
+    public class VolumeComponent : ScriptableObject { public bool active = true; }
+
+    public class VolumeProfile : ScriptableObject
+    {
+        public T Add<T>(bool overrides = false) where T : VolumeComponent => default;
+        public bool TryGet<T>(out T component) where T : VolumeComponent { component = default; return false; }
+        public void Remove<T>() where T : VolumeComponent { }
+    }
+
+    public class Volume : MonoBehaviour
+    {
+        public VolumeProfile profile { get; set; }
+        public VolumeProfile sharedProfile { get; set; }
+        public float weight { get; set; }
+        public bool isGlobal { get; set; }
+        public int priority { get; set; }
+    }
+
+    public static class RenderSettings
+    {
+        public static Color ambientLight { get; set; }
+        public static float ambientIntensity { get; set; }
+        public static Color fogColor { get; set; }
+        public static float fogDensity { get; set; }
+        public static float fogStartDistance { get; set; }
+        public static float fogEndDistance { get; set; }
+        public static FogMode fogMode { get; set; }
+        public static bool fog { get; set; }
+        public static Material skybox { get; set; }
+    }
+    public enum FogMode { Linear = 1, Exponential = 2, ExponentialSquared = 3 }
+}
+
+namespace UnityEngine.Rendering.Universal
+{
+    public enum TonemappingMode { None, Neutral, ACES }
+    public class TonemappingModeParameter : VolumeParameter<TonemappingMode>
+    { public TonemappingModeParameter(TonemappingMode v) : base(v) { } }
+
+    public class Tonemapping : VolumeComponent { public TonemappingModeParameter mode = new TonemappingModeParameter(TonemappingMode.None); }
+    public class Bloom : VolumeComponent
+    {
+        public MinFloatParameter threshold = new MinFloatParameter(0.9f, 0f);
+        public MinFloatParameter intensity = new MinFloatParameter(0f, 0f);
+        public ClampedFloatParameter scatter = new ClampedFloatParameter(0.7f, 0f, 1f);
+        public ColorParameter tint = new ColorParameter(Color.white);
+        public BoolParameter highQualityFiltering = new BoolParameter(false);
+    }
+    public class ColorAdjustments : VolumeComponent
+    {
+        public FloatParameter postExposure = new FloatParameter(0f);
+        public ClampedFloatParameter contrast = new ClampedFloatParameter(0f, -100f, 100f);
+        public ClampedFloatParameter saturation = new ClampedFloatParameter(0f, -100f, 100f);
+        public ColorParameter colorFilter = new ColorParameter(Color.white);
+    }
+    public class Vignette : VolumeComponent
+    {
+        public ClampedFloatParameter intensity = new ClampedFloatParameter(0f, 0f, 1f);
+        public ClampedFloatParameter smoothness = new ClampedFloatParameter(0.2f, 0.01f, 1f);
+        public ColorParameter color = new ColorParameter(Color.black);
+    }
+    public class DepthOfField : VolumeComponent
+    {
+        public ClampedFloatParameter focusDistance = new ClampedFloatParameter(10f, 0.1f, 300f);
+        public ClampedFloatParameter aperture = new ClampedFloatParameter(5.6f, 1f, 32f);
+    }
 }
 
 namespace UnityEngine.SceneManagement

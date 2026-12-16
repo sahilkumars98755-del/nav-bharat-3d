@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace NavBharat.Geo
@@ -45,6 +46,50 @@ namespace NavBharat.Geo
             mesh.vertices = vertices;
             mesh.uv = uvs;
             mesh.triangles = triangles;
+            mesh.RecalculateNormals();
+            mesh.RecalculateBounds();
+            return mesh;
+        }
+
+        /// <summary>Closed cylinder standing on the origin, used for tanks and poles.</summary>
+        public static Mesh Cylinder(float radius, float height, int sides)
+        {
+            sides = Mathf.Max(6, sides);
+            var verts = new List<Vector3>();
+            var uvs = new List<Vector2>();
+            var tris = new List<int>();
+
+            for (int i = 0; i < sides; i++)
+            {
+                float a = (i / (float)sides) * Mathf.PI * 2f;
+                float x = Mathf.Cos(a) * radius;
+                float z = Mathf.Sin(a) * radius;
+                verts.Add(new Vector3(x, 0f, z));
+                verts.Add(new Vector3(x, height, z));
+                uvs.Add(new Vector2(i / (float)sides, 0f));
+                uvs.Add(new Vector2(i / (float)sides, 1f));
+            }
+            for (int i = 0; i < sides; i++)
+            {
+                int a = i * 2, b = a + 1;
+                int c = ((i + 1) % sides) * 2, d = c + 1;
+                tris.AddRange(new[] { a, c, d, a, d, b });
+            }
+            int topCentre = verts.Count;
+            verts.Add(new Vector3(0f, height, 0f)); uvs.Add(new Vector2(0.5f, 0.5f));
+            int bottomCentre = verts.Count;
+            verts.Add(Vector3.zero); uvs.Add(new Vector2(0.5f, 0.5f));
+            for (int i = 0; i < sides; i++)
+            {
+                int a = i * 2, c = ((i + 1) % sides) * 2;
+                tris.AddRange(new[] { topCentre, a + 1, c + 1 });
+                tris.AddRange(new[] { bottomCentre, c, a });
+            }
+
+            var mesh = new Mesh { name = "Cylinder" };
+            mesh.SetVertices(verts);
+            mesh.SetUVs(0, uvs);
+            mesh.SetTriangles(tris.ToArray(), 0);
             mesh.RecalculateNormals();
             mesh.RecalculateBounds();
             return mesh;

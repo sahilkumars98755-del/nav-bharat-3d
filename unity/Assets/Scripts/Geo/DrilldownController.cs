@@ -156,16 +156,29 @@ namespace NavBharat.Geo
             _transitioning = true;
             Vector3 fromPos = _camera.transform.position;
             Quaternion fromRot = _camera.transform.rotation;
+            float fromFov = _camera.fieldOfView;
+            float targetFov = Mathf.Clamp(60f - 6f * Mathf.Clamp01(Vector3.Distance(fromPos, position) / 2_500_000f), 42f, 62f);
+
+            // Arc height scales with the distance travelled: a long descent lifts over the terrain,
+            // a short hop barely rises. Straight-line lerp between zoom levels reads as a cut.
+            float distance = Vector3.Distance(fromPos, position);
+            float arc = Mathf.Min(distance * 0.16f, 900_000f);
+
             float elapsed = 0f;
             while (elapsed < duration)
             {
                 elapsed += Time.deltaTime;
                 float t = Mathf.Clamp01(elapsed / duration);
-                float eased = t * t * (3f - 2f * t);          // smoothstep
-                _camera.transform.position = Vector3.Lerp(fromPos, position, eased);
-                _camera.transform.rotation = Quaternion.Slerp(fromRot, rotation, eased);
+                float eased = t * t * (3f - 2f * t);          // smoothstep in
+                float exit = 1f - (1f - t) * (1f - t);         // ease-out
+                Vector3 p = Vector3.Lerp(fromPos, position, eased);
+                p.y += Mathf.Sin(t * Mathf.PI) * arc;          // the arc
+                _camera.transform.position = p;
+                _camera.transform.rotation = Quaternion.Slerp(fromRot, rotation, exit);
+                _camera.fieldOfView = Mathf.Lerp(fromFov, targetFov, Mathf.Sin(t * Mathf.PI));
                 yield return null;
             }
+            _camera.fieldOfView = targetFov;
             _camera.transform.position = position;
             _camera.transform.rotation = rotation;
             _transitioning = false;

@@ -119,6 +119,9 @@ def main(argv: list[str] | None = None) -> int:
                        "--hierarchy", str(STREAMING / "hierarchy.json"),
                        "--out", str(STREAMING / "problem_events.jsonl")])
 
+    run("seed corpus", ["tools/news/seed_corpus.py",
+                        "--hierarchy", str(STREAMING / "hierarchy.json"),
+                        "--out", str(STREAMING / "problem_events_seed.jsonl")])
     run("fix chains", ["tools/civic/fixchain_compiler.py",
                        "--out", str(STREAMING / "fixchains.json")])
 

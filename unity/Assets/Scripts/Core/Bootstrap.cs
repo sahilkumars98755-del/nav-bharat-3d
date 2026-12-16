@@ -41,18 +41,27 @@ namespace NavBharat.Core
                 camGo.AddComponent<AudioListener>();
             }
 
-            if (FindAnyObjectByType<Light>() == null)
+            Light sun = FindAnyObjectByType<Light>();
+            if (sun == null)
             {
                 var lightGo = new GameObject("Sun");
-                var sun = lightGo.AddComponent<Light>();
+                sun = lightGo.AddComponent<Light>();
                 sun.type = LightType.Directional;
-                sun.intensity = 1.15f;
-                sun.color = new Color(1f, 0.96f, 0.9f);
-                lightGo.transform.rotation = Quaternion.Euler(48f, 145f, 0f);
+                sun.intensity = 1.35f;
+                sun.color = new Color(1f, 0.86f, 0.66f);
+                sun.shadows = LightShadows.Soft;
+                lightGo.transform.rotation = Quaternion.Euler(14f, 112f, 0f);
             }
 
             var app = new GameObject("App");
             app.transform.SetParent(transform, false);
+
+            var postFx = app.AddComponent<NavBharat.Rendering.PostFx>();
+            postFx.Initialise();
+
+            var lighting = app.AddComponent<NavBharat.Rendering.LightingPresets>();
+            lighting.Sun = sun;
+            lighting.Apply(NavBharat.Rendering.TimeOfDay.GoldenHour, true);
 
             var telemetry = app.AddComponent<TelemetryWriter>();
             var hierarchy = app.AddComponent<GeoHierarchyService>();

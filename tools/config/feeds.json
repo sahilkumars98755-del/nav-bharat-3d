@@ -1,5 +1,5 @@
 {
-  "_comment": "Live + historical sources. Feeds are polled at BUILD time, never at runtime. URLs may rot; --offline uses fixtures/sample_feed.xml and the pipeline still completes. Verified reachable from the build sandbox on 2026-12-16: TOI (top, India, Delhi, Bengaluru, City) and The Hindu national. NDTV, GNT, GDELT, Indian Express, HT, Scroll and Down To Earth were refused by that network's proxy -- they may well work from your machine; dead feeds are skipped, never fatal.",
+  "_comment": "Verified reachable from the build sandbox on 2026-12-16: TOI (top, India, Delhi, Bengaluru, City), The Hindu (national, cities, sci-tech), PIB. NDTV, GNT, GDELT, Indian Express, HT, Scroll, Down To Earth and Deccan Herald were refused by that network's proxy -- they may work from your machine; a dead feed is skipped, never fatal.",
   "sources": [
     {
       "id": "toi",
@@ -65,6 +65,33 @@
       "kind": "rss",
       "urls": [
         "https://www.thehindu.com/news/national/feeder/default.rss"
+      ]
+    },
+    {
+      "id": "pib",
+      "name": "Press Information Bureau",
+      "weight": 1.0,
+      "kind": "rss",
+      "urls": [
+        "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3"
+      ]
+    },
+    {
+      "id": "thehindu_cities",
+      "name": "The Hindu (Cities)",
+      "weight": 1.0,
+      "kind": "rss",
+      "urls": [
+        "https://www.thehindu.com/news/cities/feeder/default.rss"
+      ]
+    },
+    {
+      "id": "thehindu_scitech",
+      "name": "The Hindu (Science & Tech)",
+      "weight": 0.9,
+      "kind": "rss",
+      "urls": [
+        "https://www.thehindu.com/sci-tech/feeder/default.rss"
       ]
     }
   ],

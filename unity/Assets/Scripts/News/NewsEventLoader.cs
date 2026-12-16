@@ -28,6 +28,7 @@ namespace NavBharat.News
         public string observedAt;
         public ProblemEventSource source;
         public bool historical;
+        public bool synthetic;          // true for seed-corpus demo events
         public string[] evidence;
         public int seed;
     }
@@ -55,16 +56,25 @@ namespace NavBharat.News
 
         private IEnumerator Load()
         {
-            string json = null;
-            yield return StreamingAssetsReader.ReadAsync("problem_events.jsonl", text => json = text);
-            if (string.IsNullOrEmpty(json))
+            // Two sources, merged: real classified news, then the synthetic seed corpus that keeps the
+            // world populated when the news day is thin. Seeded events carry synthetic = true.
+            int bad = 0;
+            string[] files = { "problem_events.jsonl", "problem_events_seed.jsonl" };
+            for (int f = 0; f < files.Length; f++)
             {
-                Debug.LogWarning("[NavBharat] problem_events.jsonl missing; world runs on habits only");
-                IsReady = true;
-                yield break;
+                string json = null;
+                yield return StreamingAssetsReader.ReadAsync(files[f], text => json = text);
+                if (string.IsNullOrEmpty(json)) continue;
+                ParseInto(json, ref bad);
             }
 
-            int bad = 0;
+            IsReady = true;
+            Debug.Log(string.Format("[NavBharat] news events: {0} loaded, {1} districts covered, {2} bad lines",
+                                    _events.Count, _byDistrict.Count, bad));
+        }
+
+        private void ParseInto(string json, ref int bad)
+        {
             string[] lines = json.Split('\n');
             for (int i = 0; i < lines.Length; i++)
             {
@@ -95,9 +105,6 @@ namespace NavBharat.News
                 }
             }
 
-            IsReady = true;
-            Debug.Log(string.Format("[NavBharat] news events: {0} loaded, {1} districts covered, {2} bad lines",
-                                    _events.Count, _byDistrict.Count, bad));
         }
 
         public List<ProblemEvent> ForDistrict(string districtId)
