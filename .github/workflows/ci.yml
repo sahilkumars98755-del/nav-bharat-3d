@@ -28,6 +28,21 @@ jobs:
       - name: Observer disconnection invariant
         run: python tools/lint/disconnected_check.py --repo .
 
+  csharp-compile:
+    name: C# type check (dotnet)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - name: Build gameplay scripts against Unity stubs
+        run: dotnet build tools/compilecheck/NavBharat.CompileCheck.csproj -c Release -v minimal
+      - name: Report
+        run: |
+          echo "Every script under unity/Assets/Scripts and unity/Assets/Editor was type-checked."
+          echo "This is not a Unity build: behaviour still needs the editor."
+
   unity-compile:
     name: Unity 6 URP compile
     runs-on: ubuntu-latest

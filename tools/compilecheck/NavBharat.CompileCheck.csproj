@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Type-checks every gameplay script against the stub API in UnityStubs.cs.
+    This is a real compile: the C# compiler resolves every type, every member and every overload.
+    It is not a Unity build - see UnityStubs.cs for what that does and does not prove.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <AssemblyName>NavBharat.CompileCheck</AssemblyName>
+    <RootNamespace>NavBharat</RootNamespace>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <DefineConstants>UNITY_2020_2_OR_NEWER;UNITY_EDITOR;UNITY_ANDROID;UNITY_6000_0_OR_NEWER</DefineConstants>
+    <!-- Unity's own analysers would flag these; they are not errors. -->
+    <NoWarn>CS0649;CS0414;CS0169;CS0067;CS0108;CS0114;CS1591;CS8632</NoWarn>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="UnityStubs.cs" />
+    <Compile Include="../../unity/Assets/Scripts/**/*.cs" />
+    <Compile Include="../../unity/Assets/Editor/**/*.cs" />
+  </ItemGroup>
+
+</Project>
