@@ -18,7 +18,7 @@ namespace NavBharat.Core
             {
                 unchecked
                 {
-                    int h = 2166136261;
+                    int h = unchecked((int)2166136261);   // FNV-1a basis overflows int
                     for (int i = 0; i < stream.Length; i++)
                     {
                         h ^= stream[i];

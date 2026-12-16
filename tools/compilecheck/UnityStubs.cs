@@ -56,6 +56,7 @@ namespace UnityEngine
         public static Vector3 Cross(Vector3 a, Vector3 b) =>
             new Vector3(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x);
         public static float Dot(Vector3 a, Vector3 b) => a.x * b.x + a.y * b.y + a.z * b.z;
+        public static implicit operator Vector2(Vector3 v) => new Vector2(v.x, v.y);
     }
 
     public struct Vector4
@@ -178,6 +179,14 @@ namespace UnityEngine
         public static void LogException(Exception e) { }
     }
 
+    public static class Resources
+    {
+        public static T Load<T>(string path) where T : Object => default;
+        public static Object Load(string path) => null;
+        public static Object[] LoadAll(string path) => new Object[0];
+        public static void UnloadUnusedAssets() { }
+    }
+
     public static class Application
     {
         public static string persistentDataPath => "/tmp";
@@ -264,6 +273,8 @@ namespace UnityEngine
         public GameObject() { }
         public GameObject(string name) { this.name = name; }
         public Transform transform { get; }
+        public string tag { get; set; }
+        public int layer { get; set; }
         public bool activeSelf => true;
         public bool activeInHierarchy => true;
         public void SetActive(bool value) { }
@@ -477,7 +488,13 @@ namespace UnityEngine
 
     public class GUIStyleState { public Color textColor { get; set; } public Texture2D background { get; set; } }
     public class GUISkin : Object { public GUIStyle box, label, button, window; }
-    public class GUIContent { public GUIContent() { } public GUIContent(string text) { } public string text { get; set; } }
+    public class GUIContent
+    {
+        public GUIContent() { }
+        public GUIContent(string text) { }
+        public static GUIContent none => new GUIContent();
+        public string text { get; set; }
+    }
     public enum FontStyle { Normal, Bold, Italic, BoldAndItalic }
     public enum TextAnchor { UpperLeft, UpperCenter, UpperRight, MiddleLeft, MiddleCenter, MiddleRight, LowerLeft, LowerCenter, LowerRight }
 
@@ -658,7 +675,7 @@ namespace UnityEditor
     public enum BuildTarget { Android, iOS, StandaloneLinux64, StandaloneWindows64 }
     public enum BuildTargetGroup { Unknown, Android, iOS, Standalone }
     public enum BuildOptions { None = 0, Development = 1, AllowDebugging = 2 }
-    public enum BuildResult { Unknown, Succeeded, Failed, Cancelled }   // re-exported below
+
 
     public static class EditorUserBuildSettings { public static bool buildAppBundle { get; set; } }
 
