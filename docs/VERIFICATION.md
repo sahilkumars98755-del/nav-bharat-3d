@@ -1,25 +1,21 @@
 # Verification record
 
-Produced by `python3 tools/tests/smoke_test.py` on 2026-12-16, offline, at dev
-resolution. This is the actual output, not a summary.
+Regenerated 2026-12-16. These are the actual command outputs, not a summary.
 
-Scope: every Python stage of the pipeline, the artifact invariants (OBJ face indices, JSON schema
-alignment with the C# DTOs, coordinate containment), the observer's read-only contract, and the
-disconnection linter. The test runs entirely inside a temp directory and never touches the shipped
-build.
-
-**Not covered:** the C# has never been compiled. No Unity or dotnet toolchain existed where this was
-written. The structural checks below (namespace, brace balance, DTO field alignment) are the limit of
-what could be verified without an editor. Expect to fix import-level nits on first open.
+**Not covered:** the C# has never been compiled. No Unity or dotnet toolchain exists in the build
+environment. It is syntax-validated with a real C# grammar (tree-sitter), namespace resolution and
+missing-`using` checks, but type resolution requires Unity's assemblies. CI runs a real compile when
+a `UNITY_LICENSE` secret is present.
 
 ```
+$ python3 tools/tests/smoke_test.py   # exit 0
 Nav-Bharat 3D :: smoke test (offline, dev resolution)
-working dir: /scratch/tmp/nb3d-smoke-53isbz1x
+working dir: /scratch/tmp/nb3d-smoke-zwg9reft
 
 [1/8] geodata + hierarchy
   ---- fetch: ok :: [geodata] district    OFFLINE fixture (synthetic, not real geography)
   PASS  boundary fetch (offline fixtures)
-  ---- hierarchy: ok :: [hierarchy] NOTE build used synthetic fixture geometry (offline mode)
+  ---- hierarchy: ok :: [hierarchy] NOTE synthetic fixture geometry (offline mode)
   PASS  hierarchy built
   PASS  hierarchy has states and districts  [9 nodes]
   PASS  every district has a parent in the tree
@@ -27,7 +23,7 @@ working dir: /scratch/tmp/nb3d-smoke-53isbz1x
   PASS  hierarchy is flagged synthetic in offline mode
 
 [2/8] relief meshes
-  ---- relief: ok :: [relief] done: 10 meshes, 22,693 verts, 0.3s -> /scratch/tmp/nb3d-smoke-53isbz1x/Generated/mesh_manifest.json
+  ---- relief: ok :: [relief] done: 10 meshes, 22,693 verts, 0.6s -> /scratch/tmp/nb3d-smoke-zwg9reft/Generated/mesh_manifest.json
   PASS  relief mesh build
   PASS  manifest lists meshes  [10 meshes]
   PASS  overview OBJ indices are valid  [3840 verts, 1980 faces, max index 3786]
@@ -35,7 +31,7 @@ working dir: /scratch/tmp/nb3d-smoke-53isbz1x
   PASS  state id map written
 
 [3/8] textures
-  ---- pbr: ok :: [pbr] done: 2 biomes, 0.2 MB, 0.1s
+  ---- pbr: ok :: [pbr] done: 2 biomes, 0.2 MB, 0.2s
   PASS  texture generation
   PASS  five maps per biome  [2 biomes]
   PASS  height maps are 16-bit
@@ -87,4 +83,34 @@ working dir: /scratch/tmp/nb3d-smoke-53isbz1x
 ============================================================
 42/42 checks passed, 0 failed
 
+$ python3 tools/tests/test_classifier.py   # exit 0
+labelled cases : 45
+true positives : 27
+false positives: 0
+false negatives: 0
+true negatives : 18
+precision      : 100.0%
+recall         : 100.0%
+accuracy       : 100.0%
+
+per problem type:
+  ok AIR_POLLUTION      2/2
+  ok WATER_POLLUTION    2/2
+  ok FLOODING           3/3
+  ok TRAFFIC            3/3
+  ok POTHOLES           2/2
+  ok WATER_CRISIS       2/2
+  ok WASTE_MANAGEMENT   3/3
+  ok POWER_OUTAGE       2/2
+  ok PUBLIC_HEALTH      2/2
+  ok HEAT_STRESS        2/2
+  ok JUDICIAL_BACKLOG   2/2
+  ok STRAY_ANIMALS      2/2
+
+$ python3 tools/lint/csharp_check.py --repo .   # exit 0
+[csharp] OK: 25 files parsed with tree-sitter grammar; 58 types, 9 namespaces, 0 issues
+[csharp] NOT a compile: type checking needs Unity's assemblies. See docs/VERIFICATION.md
+
+$ python3 tools/lint/disconnected_check.py --repo .   # exit 0
+[lint] OK: 26 files checked; observer is disconnected and read-only by construction (0 violations)
 ```

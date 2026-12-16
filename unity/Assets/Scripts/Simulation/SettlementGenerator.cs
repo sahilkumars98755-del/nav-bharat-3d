@@ -14,6 +14,8 @@ namespace NavBharat.Simulation
         public List<Vector3> Anchors = new List<Vector3>();
         public string DistrictId;
         public string DistrictName;
+        public string SubDistrictId;
+        public string SubDistrictName;
         public int Seed;
         public int Population;
     }
@@ -59,8 +61,18 @@ namespace NavBharat.Simulation
             Clear();
             if (district == null) return null;
 
-            var rng = new DeterministicRandom(district.seed, "street");
-            var root = new GameObject("Settlement_" + district.id);
+            // The street belongs to the smallest real administrative unit available. A district with
+            // sub-districts gets one chosen deterministically from the district seed; a district
+            // without them (486 sub-districts could not be matched upstream) falls back to itself.
+            GeoNode unit = district;
+            if (district.HasChildren)
+            {
+                var pick = new DeterministicRandom(district.seed, "subdistrict-pick");
+                unit = district.children[pick.Range(0, district.children.Length)];
+            }
+
+            var rng = new DeterministicRandom(unit.seed, "street");
+            var root = new GameObject("Settlement_" + unit.id);
             root.transform.SetParent(transform, false);
 
             var view = new SettlementView
@@ -68,7 +80,9 @@ namespace NavBharat.Simulation
                 Root = root,
                 DistrictId = district.id,
                 DistrictName = district.name,
-                Seed = district.seed,
+                SubDistrictId = unit.id,
+                SubDistrictName = unit.name,
+                Seed = unit.seed,
                 FocusPoint = Vector3.zero,
             };
 
@@ -78,8 +92,9 @@ namespace NavBharat.Simulation
             BuildAnchors(root.transform, rng, view);
 
             _current = view;
-            Debug.Log(string.Format("[NavBharat] settlement {0}: {1} waypoints, {2} anchors",
-                                    district.name, view.Waypoints.Count, view.Anchors.Count));
+            Debug.Log(string.Format("[NavBharat] settlement {0} / {1}: {2} waypoints, {3} anchors",
+                                    district.name, unit.name, view.Waypoints.Count,
+                                    view.Anchors.Count));
             return view;
         }
 

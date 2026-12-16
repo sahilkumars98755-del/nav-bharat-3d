@@ -33,6 +33,8 @@ namespace NavBharat.Geo
         public BBox bbox;
         public double areaKm2;
         public int seed;
+        public string code;          // LGD / census code where the source provides one
+        public int partCount;        // polygons merged into this unit
         public int childCount;
         public GeoNode[] children;
 

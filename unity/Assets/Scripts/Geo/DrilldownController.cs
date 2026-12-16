@@ -111,6 +111,8 @@ namespace NavBharat.Geo
         public void EnterSettlement(GeoNode district)
         {
             if (_settlement == null || district == null) return;
+            // Prefer a sub-district as the settlement identity when one exists: the hierarchy is
+            // four levels deep and the street should belong to the smallest real unit, not the district.
             var view = _settlement.Generate(district);
             if (view == null) return;
 

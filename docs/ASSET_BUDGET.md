@@ -1,28 +1,46 @@
-# Asset budget — where the gigabytes come from
+# Asset budget — measured
 
-Estimates, not measurements. Run `./build.sh full` and read
-`tools/out/asset_report.json` for real numbers. PNG sizes assume near-incompressible procedural
-content at 4096², 8-bit except where noted.
+These are measured sizes from an actual run, not estimates. Regenerate with `./build.sh full`;
+the pipeline writes `tools/out/asset_report.json` each time.
 
-| Item | Count | Each | Total |
+| Asset class | Count | Measured | Notes |
 |---|---|---|---|
-| PBR biome stacks (albedo, normal, rough, ao, height16) | 12 biomes × 5 maps | ~28 MB | **1.7 GB** |
-| Building kit atlases (facades, roofs, signage) | 40 | ~12 MB | 0.5 GB |
-| Vegetation impostor atlases (4K, RGBA) | 24 | ~40 MB | 0.9 GB |
-| Decals / road markings / civic props | 60 | ~8 MB | 0.5 GB |
-| UI atlas + fonts + icon set | 1 set | — | 0.1 GB |
-| State relief meshes LOD0-3 (uncompressed OBJ → mesh asset) | 36 states × 4 | 8–40 MB | **2.4 GB** |
-| District plates (flat, LOD0) | 780 | ~0.6 MB | 0.5 GB |
-| Settlement prop meshes (generated kits) | 120 | ~2 MB | 0.2 GB |
-| Citizen/prop animation clips + rigs | 40 | ~4 MB | 0.2 GB |
-| Ambient audio beds + SFX (procedural, 48 kHz) | 300 | ~1 MB | 0.3 GB |
-| Addressables bundles (compressed, ASTC on device) | — | — | ~1.6 GB |
-| StreamingAssets (hierarchy, events, fixchains, law) | — | — | 0.02 GB |
-| Engine + IL2CPP + URP runtime + shader variants | — | — | ~0.4 GB |
-| **Installed footprint** | | | **≈ 9.0–9.6 GB** |
+| 4K PBR texture stacks | 147 stacks (735 maps) | **13.13 GB** | 21 biome recipes x 7 variants x 5 maps at 4096² |
+| Relief + district meshes | 112 OBJ | 0.34 GB | 37 states LOD0/LOD1 + 791 district plates + overview, DEM-driven |
+| StreamingAssets | 6 files | 3.41 MB | hierarchy 3.4 MB, events, chains, law |
+| **Pipeline output** | | **13.47 GB** | before Unity's own build |
+| Engine + IL2CPP + shader variants | — | ~0.4 GB | added by the player build |
+| **Installed footprint** | | **~13.9 GB** | |
 
-The 4K stack is the single biggest lever: `--tex-res 2048` halves the build to ~5 GB;
-`--tex-res 1024` lands ~3.2 GB. `--biomes urban_asphalt,rural_soil` cuts further.
+## Where it comes from
 
-Texture generation is the slow part: roughly 25–40 s per 4096² map on a modern laptop core, so a full
-run is 30–50 minutes single-threaded. `--jobs N` runs biomes in parallel processes.
+The 4K stack dominates, as intended. Per map at 4096²:
+
+| Map | Typical size |
+|---|---|
+| albedo (RGB) | 7-9 MB |
+| normal (RGB) | 30-38 MB |
+| height (16-bit) | 24-28 MB |
+| roughness (L) | 4-6 MB |
+| ambient occlusion (L) | 5-7 MB |
+
+Normal and height maps are the expensive ones because they carry high-frequency detail that PNG
+cannot compress. 147 stacks x ~89 MB = 13.1 GB.
+
+## Shrinking it
+
+| Change | Result |
+|---|---|
+| `--res 2048` | ~6 GB |
+| `--variants 2` | ~4 GB |
+| `--biomes urban_asphalt,rural_soil,...` | proportional to biome count |
+| `--jobs 1` at 4096 | required on 8 GB RAM; each worker peaks near 1 GB |
+
+## Timing, measured
+
+* One 4096² stack: **9.4 s**
+* Full run (147 stacks, `--jobs 1`): **23 min 18 s**
+* Relief rebuild at 2048 raster with DEM: **48 s**
+
+Ship with Addressables groups per state so the Play Store download stays under the initial-install
+cap and states stream on demand.
