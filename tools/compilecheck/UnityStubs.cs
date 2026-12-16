@@ -357,6 +357,8 @@ namespace UnityEngine
 
     public class Shader : Object { public static Shader Find(string name) => null; }
     public class Texture : Object { public int width { get; } public int height { get; } }
+    public enum TextureWrapMode { Repeat, Clamp, Mirror, MirrorOnce }
+    public enum FilterMode { Point, Bilinear, Trilinear }
     public class Texture2D : Texture
     {
         public Texture2D(int w, int h) { }
@@ -649,14 +651,14 @@ namespace UnityEditor
     }
 
     public enum AndroidSdkVersions { AndroidApiLevelAuto, AndroidApiLevel26, AndroidApiLevel33 }
-    public enum AndroidArchitecture { None = 0, ARMv7 = 1, ARM64 = 2, X86 = 4, X86_64 = 8, All = 0xffffffff }
+    [Flags] public enum AndroidArchitecture { None = 0, ARMv7 = 1, ARM64 = 2, X86 = 4, X86_64 = 8, All = -1 }
     public enum ScriptingImplementation { Mono2x, IL2CPP }
     public enum ManagedStrippingLevel { Disabled, Low, Medium, High }
     public enum TextureCompressionFormat { Unknown, DXT, ETC, ETC2, ASTC, PVRTC }
     public enum BuildTarget { Android, iOS, StandaloneLinux64, StandaloneWindows64 }
     public enum BuildTargetGroup { Unknown, Android, iOS, Standalone }
     public enum BuildOptions { None = 0, Development = 1, AllowDebugging = 2 }
-    public enum BuildResult { Unknown, Succeeded, Failed, Cancelled }
+    public enum BuildResult { Unknown, Succeeded, Failed, Cancelled }   // re-exported below
 
     public static class EditorUserBuildSettings { public static bool buildAppBundle { get; set; } }
 
@@ -669,6 +671,17 @@ namespace UnityEditor
         public BuildOptions options;
     }
 
+    public static class BuildPipeline
+    {
+        public static Build.Reporting.BuildReport BuildPlayer(BuildPlayerOptions options) => null;
+        public static Build.Reporting.BuildReport BuildPlayer(string[] scenes, string path, BuildTarget target) => null;
+    }
+}
+
+namespace UnityEditor.Build.Reporting
+{
+    public enum BuildResult { Unknown, Succeeded, Failed, Cancelled }
+
     public class BuildSummary
     {
         public BuildResult result { get; }
@@ -679,12 +692,6 @@ namespace UnityEditor
     }
 
     public class BuildReport : UnityEngine.Object { public BuildSummary summary { get; } }
-
-    public static class BuildPipeline
-    {
-        public static BuildReport BuildPlayer(BuildPlayerOptions options) => null;
-        public static BuildReport BuildPlayer(string[] scenes, string path, BuildTarget target) => null;
-    }
 }
 
 namespace UnityEditor.SceneManagement
