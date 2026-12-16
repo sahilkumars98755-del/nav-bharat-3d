@@ -1,0 +1,1459 @@
+{
+ "schemaVersion": 1,
+ "generatedAt": "2026-12-16T14:59:29Z",
+ "projection": {
+  "lat0": 22.0,
+  "lon0": 79.0,
+  "mPerDegLat": 110574.0,
+  "mPerDegLon": 103214.10669037477
+ },
+ "overview": {
+  "nodeId": "in",
+  "idMap": "Assets/Generated/state_id_map.png",
+  "palette": "Assets/Generated/state_palette.json"
+ },
+ "meshes": [
+  {
+   "path": "Assets/Generated/Meshes/india_overview_lod3.obj",
+   "nodeId": "in",
+   "level": "country",
+   "lod": 3,
+   "vertices": 14720,
+   "triangles": 10674,
+   "gridStep": 4,
+   "metresPerPixel": 6561.37
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_andaman_nicobar_island_lod0.obj",
+   "nodeId": "state.andaman_nicobar_island",
+   "level": "state",
+   "lod": 0,
+   "vertices": 18360,
+   "triangles": 2526,
+   "gridStep": 5,
+   "metresPerPixel": 600.59,
+   "bounds": {
+    "x": 1363217.8,
+    "y": -1685595.3,
+    "w": 213456.6,
+    "h": 765154.6
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_andaman_nicobar_island_lod1.obj",
+   "nodeId": "state.andaman_nicobar_island",
+   "level": "state",
+   "lod": 1,
+   "vertices": 5680,
+   "triangles": 910,
+   "gridStep": 9,
+   "metresPerPixel": 600.59,
+   "bounds": {
+    "x": 1363217.8,
+    "y": -1685595.3,
+    "w": 213456.6,
+    "h": 765154.6
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_andhra_pradesh_lod0.obj",
+   "nodeId": "state.andhra_pradesh",
+   "level": "state",
+   "lod": 0,
+   "vertices": 20502,
+   "triangles": 11442,
+   "gridStep": 9,
+   "metresPerPixel": 600.67,
+   "bounds": {
+    "x": -231116.0,
+    "y": -1036925.0,
+    "w": 826515.1,
+    "h": 723517.6
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_andhra_pradesh_lod1.obj",
+   "nodeId": "state.andhra_pradesh",
+   "level": "state",
+   "lod": 1,
+   "vertices": 5751,
+   "triangles": 3364,
+   "gridStep": 17,
+   "metresPerPixel": 600.67,
+   "bounds": {
+    "x": -231116.0,
+    "y": -1036925.0,
+    "w": 826515.1,
+    "h": 723517.6
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_arunanchal_pradesh_lod0.obj",
+   "nodeId": "state.arunanchal_pradesh",
+   "level": "state",
+   "lod": 0,
+   "vertices": 21008,
+   "triangles": 20212,
+   "gridStep": 5,
+   "metresPerPixel": 600.63,
+   "bounds": {
+    "x": 1295285.3,
+    "y": 514098.2,
+    "w": 605432.6,
+    "h": 310937.2
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_arunanchal_pradesh_lod1.obj",
+   "nodeId": "state.arunanchal_pradesh",
+   "level": "state",
+   "lod": 1,
+   "vertices": 5252,
+   "triangles": 5252,
+   "gridStep": 10,
+   "metresPerPixel": 600.63,
+   "bounds": {
+    "x": 1295285.3,
+    "y": 514098.2,
+    "w": 605432.6,
+    "h": 310937.2
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_assam_lod0.obj",
+   "nodeId": "state.assam",
+   "level": "state",
+   "lod": 0,
+   "vertices": 21476,
+   "triangles": 13422,
+   "gridStep": 6,
+   "metresPerPixel": 600.78,
+   "bounds": {
+    "x": 1104362.5,
+    "y": 235817.7,
+    "w": 652449.4,
+    "h": 424533.7
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_assam_lod1.obj",
+   "nodeId": "state.assam",
+   "level": "state",
+   "lod": 1,
+   "vertices": 5369,
+   "triangles": 3514,
+   "gridStep": 12,
+   "metresPerPixel": 600.78,
+   "bounds": {
+    "x": 1104362.5,
+    "y": 235817.7,
+    "w": 652449.4,
+    "h": 424533.7
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_bihar_lod0.obj",
+   "nodeId": "state.bihar",
+   "level": "state",
+   "lod": 0,
+   "vertices": 20520,
+   "triangles": 22464,
+   "gridStep": 5,
+   "metresPerPixel": 601.16,
+   "bounds": {
+    "x": 446328.9,
+    "y": 250237.6,
+    "w": 513386.4,
+    "h": 360273.6
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_bihar_lod1.obj",
+   "nodeId": "state.bihar",
+   "level": "state",
+   "lod": 1,
+   "vertices": 5160,
+   "triangles": 5818,
+   "gridStep": 10,
+   "metresPerPixel": 601.16,
+   "bounds": {
+    "x": 446328.9,
+    "y": 250237.6,
+    "w": 513386.4,
+    "h": 360273.6
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_chandigarh_lod0.obj",
+   "nodeId": "state.chandigarh",
+   "level": "state",
+   "lod": 0,
+   "vertices": 15494,
+   "triangles": 18980,
+   "gridStep": 1,
+   "metresPerPixel": 118.42,
+   "bounds": {
+    "x": -236998.9,
+    "y": 958174.1,
+    "w": 15039.1,
+    "h": 14359.2
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_chandigarh_lod1.obj",
+   "nodeId": "state.chandigarh",
+   "level": "state",
+   "lod": 1,
+   "vertices": 3904,
+   "triangles": 4870,
+   "gridStep": 2,
+   "metresPerPixel": 118.42,
+   "bounds": {
+    "x": -236998.9,
+    "y": 958174.1,
+    "w": 15039.1,
+    "h": 14359.2
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_chhattisgarh_lod0.obj",
+   "nodeId": "state.chhattisgarh",
+   "level": "state",
+   "lod": 0,
+   "vertices": 23086,
+   "triangles": 21730,
+   "gridStep": 6,
+   "metresPerPixel": 601.01,
+   "bounds": {
+    "x": 128690.0,
+    "y": -465506.4,
+    "w": 428313.2,
+    "h": 698371.6
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_chhattisgarh_lod1.obj",
+   "nodeId": "state.chhattisgarh",
+   "level": "state",
+   "lod": 1,
+   "vertices": 5820,
+   "triangles": 5620,
+   "gridStep": 12,
+   "metresPerPixel": 601.01,
+   "bounds": {
+    "x": 128690.0,
+    "y": -465506.4,
+    "w": 428313.2,
+    "h": 698371.6
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_dadara_nagar_havelli_lod0.obj",
+   "nodeId": "state.dadara_nagar_havelli",
+   "level": "state",
+   "lod": 0,
+   "vertices": 15113,
+   "triangles": 14754,
+   "gridStep": 1,
+   "metresPerPixel": 269.1,
+   "bounds": {
+    "x": -628420.9,
+    "y": -215414.7,
+    "w": 31793.6,
+    "h": 34176.2
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_dadara_nagar_havelli_lod1.obj",
+   "nodeId": "state.dadara_nagar_havelli",
+   "level": "state",
+   "lod": 1,
+   "vertices": 3840,
+   "triangles": 3900,
+   "gridStep": 2,
+   "metresPerPixel": 269.1,
+   "bounds": {
+    "x": -628420.9,
+    "y": -215414.7,
+    "w": 31793.6,
+    "h": 34176.2
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_daman_diu_lod0.obj",
+   "nodeId": "state.daman_diu",
+   "level": "state",
+   "lod": 0,
+   "vertices": 6650,
+   "triangles": 278,
+   "gridStep": 2,
+   "metresPerPixel": 602.12,
+   "bounds": {
+    "x": -838801.0,
+    "y": -180388.3,
+    "w": 209536.2,
+    "h": 44628.5
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_daman_diu_lod1.obj",
+   "nodeId": "state.daman_diu",
+   "level": "state",
+   "lod": 1,
+   "vertices": 2925,
+   "triangles": 124,
+   "gridStep": 3,
+   "metresPerPixel": 602.12,
+   "bounds": {
+    "x": -838801.0,
+    "y": -180388.3,
+    "w": 209536.2,
+    "h": 44628.5
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_goa_lod0.obj",
+   "nodeId": "state.goa",
+   "level": "state",
+   "lod": 0,
+   "vertices": 21809,
+   "triangles": 20606,
+   "gridStep": 1,
+   "metresPerPixel": 603.3,
+   "bounds": {
+    "x": -549539.3,
+    "y": -801437.3,
+    "w": 68107.6,
+    "h": 115833.0
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_goa_lod1.obj",
+   "nodeId": "state.goa",
+   "level": "state",
+   "lod": 1,
+   "vertices": 5529,
+   "triangles": 5348,
+   "gridStep": 2,
+   "metresPerPixel": 603.3,
+   "bounds": {
+    "x": -549539.3,
+    "y": -801437.3,
+    "w": 68107.6,
+    "h": 115833.0
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_gujarat_lod0.obj",
+   "nodeId": "state.gujarat",
+   "level": "state",
+   "lod": 0,
+   "vertices": 18755,
+   "triangles": 22350,
+   "gridStep": 7,
+   "metresPerPixel": 600.61,
+   "bounds": {
+    "x": -1116131.7,
+    "y": -207774.8,
+    "w": 649256.0,
+    "h": 507262.6
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_gujarat_lod1.obj",
+   "nodeId": "state.gujarat",
+   "level": "state",
+   "lod": 1,
+   "vertices": 5460,
+   "triangles": 6692,
+   "gridStep": 13,
+   "metresPerPixel": 600.61,
+   "bounds": {
+    "x": -1116131.7,
+    "y": -207774.8,
+    "w": 649256.0,
+    "h": 507262.6
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_haryana_lod0.obj",
+   "nodeId": "state.haryana",
+   "level": "state",
+   "lod": 0,
+   "vertices": 20385,
+   "triangles": 17326,
+   "gridStep": 4,
+   "metresPerPixel": 601.74,
+   "bounds": {
+    "x": -467086.7,
+    "y": 624813.7,
+    "w": 323114.0,
+    "h": 362247.9
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_haryana_lod1.obj",
+   "nodeId": "state.haryana",
+   "level": "state",
+   "lod": 1,
+   "vertices": 5168,
+   "triangles": 4512,
+   "gridStep": 8,
+   "metresPerPixel": 601.74,
+   "bounds": {
+    "x": -467086.7,
+    "y": 624813.7,
+    "w": 323114.0,
+    "h": 362247.9
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_himachal_pradesh_lod0.obj",
+   "nodeId": "state.himachal_pradesh",
+   "level": "state",
+   "lod": 0,
+   "vertices": 19551,
+   "triangles": 21854,
+   "gridStep": 4,
+   "metresPerPixel": 601.04,
+   "bounds": {
+    "x": -351584.0,
+    "y": 926568.6,
+    "w": 352810.7,
+    "h": 317930.2
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_himachal_pradesh_lod1.obj",
+   "nodeId": "state.himachal_pradesh",
+   "level": "state",
+   "lod": 1,
+   "vertices": 4958,
+   "triangles": 5622,
+   "gridStep": 8,
+   "metresPerPixel": 601.04,
+   "bounds": {
+    "x": -351584.0,
+    "y": 926568.6,
+    "w": 352810.7,
+    "h": 317930.2
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_jammu_kashmir_lod0.obj",
+   "nodeId": "state.jammu_kashmir",
+   "level": "state",
+   "lod": 0,
+   "vertices": 18648,
+   "triangles": 22488,
+   "gridStep": 8,
+   "metresPerPixel": 600.74,
+   "bounds": {
+    "x": -667850.4,
+    "y": 1136207.4,
+    "w": 804985.2,
+    "h": 531057.0
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_jammu_kashmir_lod1.obj",
+   "nodeId": "state.jammu_kashmir",
+   "level": "state",
+   "lod": 1,
+   "vertices": 5310,
+   "triangles": 6568,
+   "gridStep": 15,
+   "metresPerPixel": 600.74,
+   "bounds": {
+    "x": -667850.4,
+    "y": 1136207.4,
+    "w": 804985.2,
+    "h": 531057.0
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_jharkhand_lod0.obj",
+   "nodeId": "state.jharkhand",
+   "level": "state",
+   "lod": 0,
+   "vertices": 20000,
+   "triangles": 18986,
+   "gridStep": 5,
+   "metresPerPixel": 601.09,
+   "bounds": {
+    "x": 447048.3,
+    "y": -3233.4,
+    "w": 479667.3,
+    "h": 373525.6
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_jharkhand_lod1.obj",
+   "nodeId": "state.jharkhand",
+   "level": "state",
+   "lod": 1,
+   "vertices": 5040,
+   "triangles": 4930,
+   "gridStep": 10,
+   "metresPerPixel": 601.09,
+   "bounds": {
+    "x": 447048.3,
+    "y": -3233.4,
+    "w": 479667.3,
+    "h": 373525.6
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_karnataka_lod0.obj",
+   "nodeId": "state.karnataka",
+   "level": "state",
+   "lod": 0,
+   "vertices": 20384,
+   "triangles": 21888,
+   "gridStep": 7,
+   "metresPerPixel": 600.74,
+   "bounds": {
+    "x": -510810.5,
+    "y": -1151918.1,
+    "w": 468316.8,
+    "h": 762336.8
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_karnataka_lod1.obj",
+   "nodeId": "state.karnataka",
+   "level": "state",
+   "lod": 1,
+   "vertices": 5880,
+   "triangles": 6514,
+   "gridStep": 13,
+   "metresPerPixel": 600.74,
+   "bounds": {
+    "x": -510810.5,
+    "y": -1151918.1,
+    "w": 468316.8,
+    "h": 762336.8
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_kerala_lod0.obj",
+   "nodeId": "state.kerala",
+   "level": "state",
+   "lod": 0,
+   "vertices": 22880,
+   "triangles": 13578,
+   "gridStep": 4,
+   "metresPerPixel": 601.44,
+   "bounds": {
+    "x": -426992.8,
+    "y": -1515819.6,
+    "w": 263159.8,
+    "h": 497994.8
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_kerala_lod1.obj",
+   "nodeId": "state.kerala",
+   "level": "state",
+   "lod": 1,
+   "vertices": 5720,
+   "triangles": 3540,
+   "gridStep": 8,
+   "metresPerPixel": 601.44,
+   "bounds": {
+    "x": -426992.8,
+    "y": -1515819.6,
+    "w": 263159.8,
+    "h": 497994.8
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_lakshadweep_lod0.obj",
+   "nodeId": "state.lakshadweep",
+   "level": "state",
+   "lod": 0,
+   "vertices": 19673,
+   "triangles": 468,
+   "gridStep": 4,
+   "metresPerPixel": 601.2,
+   "bounds": {
+    "x": -750213.9,
+    "y": -1519274.8,
+    "w": 246852.5,
+    "h": 458112.9
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_lakshadweep_lod1.obj",
+   "nodeId": "state.lakshadweep",
+   "level": "state",
+   "lod": 1,
+   "vertices": 4992,
+   "triangles": 164,
+   "gridStep": 8,
+   "metresPerPixel": 601.2,
+   "bounds": {
+    "x": -750213.9,
+    "y": -1519274.8,
+    "w": 246852.5,
+    "h": 458112.9
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_madhya_pradesh_lod0.obj",
+   "nodeId": "state.madhya_pradesh",
+   "level": "state",
+   "lod": 0,
+   "vertices": 19992,
+   "triangles": 22586,
+   "gridStep": 9,
+   "metresPerPixel": 600.48,
+   "bounds": {
+    "x": -512903.3,
+    "y": -102473.9,
+    "w": 906720.0,
+    "h": 640807.4
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_madhya_pradesh_lod1.obj",
+   "nodeId": "state.madhya_pradesh",
+   "level": "state",
+   "lod": 1,
+   "vertices": 5607,
+   "triangles": 6522,
+   "gridStep": 17,
+   "metresPerPixel": 600.48,
+   "bounds": {
+    "x": -512903.3,
+    "y": -102473.9,
+    "w": 906720.0,
+    "h": 640807.4
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_maharashtra_lod0.obj",
+   "nodeId": "state.maharashtra",
+   "level": "state",
+   "lod": 0,
+   "vertices": 20856,
+   "triangles": 21668,
+   "gridStep": 9,
+   "metresPerPixel": 600.56,
+   "bounds": {
+    "x": -656139.3,
+    "y": -706922.4,
+    "w": 852200.5,
+    "h": 710132.2
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_maharashtra_lod1.obj",
+   "nodeId": "state.maharashtra",
+   "level": "state",
+   "lod": 1,
+   "vertices": 5880,
+   "triangles": 6264,
+   "gridStep": 17,
+   "metresPerPixel": 600.56,
+   "bounds": {
+    "x": -656139.3,
+    "y": -706922.4,
+    "w": 852200.5,
+    "h": 710132.2
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_manipur_lod0.obj",
+   "nodeId": "state.manipur",
+   "level": "state",
+   "lod": 0,
+   "vertices": 11628,
+   "triangles": 14538,
+   "gridStep": 3,
+   "metresPerPixel": 603.2,
+   "bounds": {
+    "x": 1442160.9,
+    "y": 203104.8,
+    "w": 183340.9,
+    "h": 205088.5
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_manipur_lod1.obj",
+   "nodeId": "state.manipur",
+   "level": "state",
+   "lod": 1,
+   "vertices": 4209,
+   "triangles": 5344,
+   "gridStep": 5,
+   "metresPerPixel": 603.2,
+   "bounds": {
+    "x": 1442160.9,
+    "y": 203104.8,
+    "w": 183340.9,
+    "h": 205088.5
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_meghalaya_lod0.obj",
+   "nodeId": "state.meghalaya",
+   "level": "state",
+   "lod": 0,
+   "vertices": 11457,
+   "triangles": 14958,
+   "gridStep": 3,
+   "metresPerPixel": 602.33,
+   "bounds": {
+    "x": 1116448.1,
+    "y": 334986.2,
+    "w": 308392.8,
+    "h": 120304.5
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_meghalaya_lod1.obj",
+   "nodeId": "state.meghalaya",
+   "level": "state",
+   "lod": 1,
+   "vertices": 4120,
+   "triangles": 5504,
+   "gridStep": 5,
+   "metresPerPixel": 602.33,
+   "bounds": {
+    "x": 1116448.1,
+    "y": 334986.2,
+    "w": 308392.8,
+    "h": 120304.5
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_mizoram_lod0.obj",
+   "nodeId": "state.mizoram",
+   "level": "state",
+   "lod": 0,
+   "vertices": 10744,
+   "triangles": 13792,
+   "gridStep": 3,
+   "metresPerPixel": 601.72,
+   "bounds": {
+    "x": 1368506.2,
+    "y": -6171.1,
+    "w": 122177.2,
+    "h": 284614.6
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_mizoram_lod1.obj",
+   "nodeId": "state.mizoram",
+   "level": "state",
+   "lod": 1,
+   "vertices": 3895,
+   "triangles": 5082,
+   "gridStep": 5,
+   "metresPerPixel": 601.72,
+   "bounds": {
+    "x": 1368506.2,
+    "y": -6171.1,
+    "w": 122177.2,
+    "h": 284614.6
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_nct_of_delhi_lod0.obj",
+   "nodeId": "state.nct_of_delhi",
+   "level": "state",
+   "lod": 0,
+   "vertices": 16128,
+   "triangles": 19378,
+   "gridStep": 1,
+   "metresPerPixel": 414.67,
+   "bounds": {
+    "x": -222683.0,
+    "y": 708011.1,
+    "w": 52137.3,
+    "h": 52663.0
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_nct_of_delhi_lod1.obj",
+   "nodeId": "state.nct_of_delhi",
+   "level": "state",
+   "lod": 1,
+   "vertices": 4032,
+   "triangles": 4984,
+   "gridStep": 2,
+   "metresPerPixel": 414.67,
+   "bounds": {
+    "x": -222683.0,
+    "y": 708011.1,
+    "w": 52137.3,
+    "h": 52663.0
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_nagaland_lod0.obj",
+   "nodeId": "state.nagaland",
+   "level": "state",
+   "lod": 0,
+   "vertices": 12430,
+   "triangles": 11156,
+   "gridStep": 3,
+   "metresPerPixel": 603.51,
+   "bounds": {
+    "x": 1479247.3,
+    "y": 353596.9,
+    "w": 197440.9,
+    "h": 203382.0
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_nagaland_lod1.obj",
+   "nodeId": "state.nagaland",
+   "level": "state",
+   "lod": 1,
+   "vertices": 4488,
+   "triangles": 4136,
+   "gridStep": 5,
+   "metresPerPixel": 603.51,
+   "bounds": {
+    "x": 1479247.3,
+    "y": 353596.9,
+    "w": 197440.9,
+    "h": 203382.0
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_odisha_lod0.obj",
+   "nodeId": "state.odisha",
+   "level": "state",
+   "lod": 0,
+   "vertices": 18900,
+   "triangles": 18330,
+   "gridStep": 7,
+   "metresPerPixel": 600.64,
+   "bounds": {
+    "x": 246836.8,
+    "y": -463255.1,
+    "w": 629471.9,
+    "h": 525934.4
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_odisha_lod1.obj",
+   "nodeId": "state.odisha",
+   "level": "state",
+   "lod": 1,
+   "vertices": 5508,
+   "triangles": 5468,
+   "gridStep": 13,
+   "metresPerPixel": 600.64,
+   "bounds": {
+    "x": 246836.8,
+    "y": -463255.1,
+    "w": 629471.9,
+    "h": 525934.4
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_puducherry_lod0.obj",
+   "nodeId": "state.puducherry",
+   "level": "state",
+   "lod": 0,
+   "vertices": 20002,
+   "triangles": 114,
+   "gridStep": 8,
+   "metresPerPixel": 600.57,
+   "bounds": {
+    "x": -358376.9,
+    "y": -1235476.9,
+    "w": 700259.0,
+    "h": 656366.3
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_puducherry_lod1.obj",
+   "nodeId": "state.puducherry",
+   "level": "state",
+   "lod": 1,
+   "vertices": 5694,
+   "triangles": 36,
+   "gridStep": 15,
+   "metresPerPixel": 600.57,
+   "bounds": {
+    "x": -358376.9,
+    "y": -1235476.9,
+    "w": 700259.0,
+    "h": 656366.3
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_punjab_lod0.obj",
+   "nodeId": "state.punjab",
+   "level": "state",
+   "lod": 0,
+   "vertices": 18480,
+   "triangles": 19652,
+   "gridStep": 4,
+   "metresPerPixel": 601.93,
+   "bounds": {
+    "x": -527901.5,
+    "y": 834157.2,
+    "w": 315705.8,
+    "h": 335276.8
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_punjab_lod1.obj",
+   "nodeId": "state.punjab",
+   "level": "state",
+   "lod": 1,
+   "vertices": 6000,
+   "triangles": 6542,
+   "gridStep": 7,
+   "metresPerPixel": 601.93,
+   "bounds": {
+    "x": -527901.5,
+    "y": 834157.2,
+    "w": 315705.8,
+    "h": 335276.8
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_rajasthan_lod0.obj",
+   "nodeId": "state.rajasthan",
+   "level": "state",
+   "lod": 0,
+   "vertices": 20064,
+   "triangles": 20570,
+   "gridStep": 10,
+   "metresPerPixel": 600.58,
+   "bounds": {
+    "x": -982147.7,
+    "y": 117259.8,
+    "w": 906879.3,
+    "h": 789052.8
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_rajasthan_lod1.obj",
+   "nodeId": "state.rajasthan",
+   "level": "state",
+   "lod": 1,
+   "vertices": 5600,
+   "triangles": 5860,
+   "gridStep": 19,
+   "metresPerPixel": 600.58,
+   "bounds": {
+    "x": -982147.7,
+    "y": 117259.8,
+    "w": 906879.3,
+    "h": 789052.8
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_sikkim_lod0.obj",
+   "nodeId": "state.sikkim",
+   "level": "state",
+   "lod": 0,
+   "vertices": 7566,
+   "triangles": 10788,
+   "gridStep": 2,
+   "metresPerPixel": 604.33,
+   "bounds": {
+    "x": 930666.8,
+    "y": 561862.6,
+    "w": 94195.3,
+    "h": 116031.1
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_sikkim_lod1.obj",
+   "nodeId": "state.sikkim",
+   "level": "state",
+   "lod": 1,
+   "vertices": 3380,
+   "triangles": 4870,
+   "gridStep": 3,
+   "metresPerPixel": 604.33,
+   "bounds": {
+    "x": 930666.8,
+    "y": 561862.6,
+    "w": 94195.3,
+    "h": 116031.1
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_tamil_nadu_lod0.obj",
+   "nodeId": "state.tamil_nadu",
+   "level": "state",
+   "lod": 0,
+   "vertices": 19942,
+   "triangles": 19784,
+   "gridStep": 6,
+   "metresPerPixel": 601.12,
+   "bounds": {
+    "x": -285583.0,
+    "y": -1539428.1,
+    "w": 424540.8,
+    "h": 606532.2
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_tamil_nadu_lod1.obj",
+   "nodeId": "state.tamil_nadu",
+   "level": "state",
+   "lod": 1,
+   "vertices": 5980,
+   "triangles": 6034,
+   "gridStep": 11,
+   "metresPerPixel": 601.12,
+   "bounds": {
+    "x": -285583.0,
+    "y": -1539428.1,
+    "w": 424540.8,
+    "h": 606532.2
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_telangana_lod0.obj",
+   "nodeId": "state.telangana",
+   "level": "state",
+   "lod": 0,
+   "vertices": 23707,
+   "triangles": 25700,
+   "gridStep": 5,
+   "metresPerPixel": 600.86,
+   "bounds": {
+    "x": -181761.0,
+    "y": -681890.5,
+    "w": 471071.2,
+    "h": 451505.3
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_telangana_lod1.obj",
+   "nodeId": "state.telangana",
+   "level": "state",
+   "lod": 1,
+   "vertices": 6004,
+   "triangles": 6604,
+   "gridStep": 10,
+   "metresPerPixel": 600.86,
+   "bounds": {
+    "x": -181761.0,
+    "y": -681890.5,
+    "w": 471071.2,
+    "h": 451505.3
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_tripura_lod0.obj",
+   "nodeId": "state.tripura",
+   "level": "state",
+   "lod": 0,
+   "vertices": 14892,
+   "triangles": 15458,
+   "gridStep": 2,
+   "metresPerPixel": 603.7,
+   "bounds": {
+    "x": 1254310.4,
+    "y": 104401.9,
+    "w": 122210.6,
+    "h": 175073.7
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_tripura_lod1.obj",
+   "nodeId": "state.tripura",
+   "level": "state",
+   "lod": 1,
+   "vertices": 3723,
+   "triangles": 3998,
+   "gridStep": 4,
+   "metresPerPixel": 603.7,
+   "bounds": {
+    "x": 1254310.4,
+    "y": 104401.9,
+    "w": 122210.6,
+    "h": 175073.7
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_uttar_pradesh_lod0.obj",
+   "nodeId": "state.uttar_pradesh",
+   "level": "state",
+   "lod": 0,
+   "vertices": 19296,
+   "triangles": 18086,
+   "gridStep": 9,
+   "metresPerPixel": 600.7,
+   "bounds": {
+    "x": -196495.3,
+    "y": 206988.0,
+    "w": 778506.6,
+    "h": 722671.4
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_uttar_pradesh_lod1.obj",
+   "nodeId": "state.uttar_pradesh",
+   "level": "state",
+   "lod": 1,
+   "vertices": 5467,
+   "triangles": 5276,
+   "gridStep": 17,
+   "metresPerPixel": 600.7,
+   "bounds": {
+    "x": -196495.3,
+    "y": 206988.0,
+    "w": 778506.6,
+    "h": 722671.4
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_uttarakhand_lod0.obj",
+   "nodeId": "state.uttarakhand",
+   "level": "state",
+   "lod": 0,
+   "vertices": 18923,
+   "triangles": 20668,
+   "gridStep": 4,
+   "metresPerPixel": 601.51,
+   "bounds": {
+    "x": -147038.6,
+    "y": 741902.5,
+    "w": 357900.9,
+    "h": 304927.5
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_uttarakhand_lod1.obj",
+   "nodeId": "state.uttarakhand",
+   "level": "state",
+   "lod": 1,
+   "vertices": 4800,
+   "triangles": 5330,
+   "gridStep": 8,
+   "metresPerPixel": 601.51,
+   "bounds": {
+    "x": -147038.6,
+    "y": 741902.5,
+    "w": 357900.9,
+    "h": 304927.5
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_west_bengal_lod0.obj",
+   "nodeId": "state.west_bengal",
+   "level": "state",
+   "lod": 0,
+   "vertices": 20300,
+   "triangles": 14782,
+   "gridStep": 6,
+   "metresPerPixel": 601.13,
+   "bounds": {
+    "x": 705210.0,
+    "y": -50925.4,
+    "w": 418043.7,
+    "h": 628185.8
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_west_bengal_lod1.obj",
+   "nodeId": "state.west_bengal",
+   "level": "state",
+   "lod": 1,
+   "vertices": 5104,
+   "triangles": 3884,
+   "gridStep": 12,
+   "metresPerPixel": 601.13,
+   "bounds": {
+    "x": 705210.0,
+    "y": -50925.4,
+    "w": 418043.7,
+    "h": 628185.8
+   }
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_andaman_nicobar_island_districts.obj",
+   "nodeId": "state.andaman_nicobar_island",
+   "level": "district-plates",
+   "lod": 0,
+   "subObjects": 3,
+   "triangles": 424
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_andhra_pradesh_districts.obj",
+   "nodeId": "state.andhra_pradesh",
+   "level": "district-plates",
+   "lod": 0,
+   "subObjects": 23,
+   "triangles": 3186
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_arunanchal_pradesh_districts.obj",
+   "nodeId": "state.arunanchal_pradesh",
+   "level": "district-plates",
+   "lod": 0,
+   "subObjects": 16,
+   "triangles": 1752
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_assam_districts.obj",
+   "nodeId": "state.assam",
+   "level": "district-plates",
+   "lod": 0,
+   "subObjects": 27,
+   "triangles": 3506
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_bihar_districts.obj",
+   "nodeId": "state.bihar",
+   "level": "district-plates",
+   "lod": 0,
+   "subObjects": 38,
+   "triangles": 4746
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_chandigarh_districts.obj",
+   "nodeId": "state.chandigarh",
+   "level": "district-plates",
+   "lod": 0,
+   "subObjects": 1,
+   "triangles": 98
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_chhattisgarh_districts.obj",
+   "nodeId": "state.chhattisgarh",
+   "level": "district-plates",
+   "lod": 0,
+   "subObjects": 18,
+   "triangles": 1998
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_dadara_nagar_havelli_districts.obj",
+   "nodeId": "state.dadara_nagar_havelli",
+   "level": "district-plates",
+   "lod": 0,
+   "subObjects": 1,
+   "triangles": 140
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_daman_diu_districts.obj",
+   "nodeId": "state.daman_diu",
+   "level": "district-plates",
+   "lod": 0,
+   "subObjects": 2,
+   "triangles": 230
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_goa_districts.obj",
+   "nodeId": "state.goa",
+   "level": "district-plates",
+   "lod": 0,
+   "subObjects": 2,
+   "triangles": 218
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_gujarat_districts.obj",
+   "nodeId": "state.gujarat",
+   "level": "district-plates",
+   "lod": 0,
+   "subObjects": 26,
+   "triangles": 3750
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_haryana_districts.obj",
+   "nodeId": "state.haryana",
+   "level": "district-plates",
+   "lod": 0,
+   "subObjects": 21,
+   "triangles": 2534
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_himachal_pradesh_districts.obj",
+   "nodeId": "state.himachal_pradesh",
+   "level": "district-plates",
+   "lod": 0,
+   "subObjects": 12,
+   "triangles": 1342
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_jammu_kashmir_districts.obj",
+   "nodeId": "state.jammu_kashmir",
+   "level": "district-plates",
+   "lod": 0,
+   "subObjects": 23,
+   "triangles": 2368
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_jharkhand_districts.obj",
+   "nodeId": "state.jharkhand",
+   "level": "district-plates",
+   "lod": 0,
+   "subObjects": 24,
+   "triangles": 2982
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_karnataka_districts.obj",
+   "nodeId": "state.karnataka",
+   "level": "district-plates",
+   "lod": 0,
+   "subObjects": 30,
+   "triangles": 3516
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_kerala_districts.obj",
+   "nodeId": "state.kerala",
+   "level": "district-plates",
+   "lod": 0,
+   "subObjects": 14,
+   "triangles": 1664
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_lakshadweep_districts.obj",
+   "nodeId": "state.lakshadweep",
+   "level": "district-plates",
+   "lod": 0,
+   "subObjects": 1,
+   "triangles": 10
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_madhya_pradesh_districts.obj",
+   "nodeId": "state.madhya_pradesh",
+   "level": "district-plates",
+   "lod": 0,
+   "subObjects": 50,
+   "triangles": 6260
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_maharashtra_districts.obj",
+   "nodeId": "state.maharashtra",
+   "level": "district-plates",
+   "lod": 0,
+   "subObjects": 35,
+   "triangles": 4214
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_manipur_districts.obj",
+   "nodeId": "state.manipur",
+   "level": "district-plates",
+   "lod": 0,
+   "subObjects": 9,
+   "triangles": 1090
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_meghalaya_districts.obj",
+   "nodeId": "state.meghalaya",
+   "level": "district-plates",
+   "lod": 0,
+   "subObjects": 7,
+   "triangles": 830
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_mizoram_districts.obj",
+   "nodeId": "state.mizoram",
+   "level": "district-plates",
+   "lod": 0,
+   "subObjects": 8,
+   "triangles": 846
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_nagaland_districts.obj",
+   "nodeId": "state.nagaland",
+   "level": "district-plates",
+   "lod": 0,
+   "subObjects": 11,
+   "triangles": 1206
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_nct_of_delhi_districts.obj",
+   "nodeId": "state.nct_of_delhi",
+   "level": "district-plates",
+   "lod": 0,
+   "subObjects": 9,
+   "triangles": 968
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_odisha_districts.obj",
+   "nodeId": "state.odisha",
+   "level": "district-plates",
+   "lod": 0,
+   "subObjects": 30,
+   "triangles": 3868
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_puducherry_districts.obj",
+   "nodeId": "state.puducherry",
+   "level": "district-plates",
+   "lod": 0,
+   "subObjects": 4,
+   "triangles": 612
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_punjab_districts.obj",
+   "nodeId": "state.punjab",
+   "level": "district-plates",
+   "lod": 0,
+   "subObjects": 20,
+   "triangles": 2372
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_rajasthan_districts.obj",
+   "nodeId": "state.rajasthan",
+   "level": "district-plates",
+   "lod": 0,
+   "subObjects": 33,
+   "triangles": 4144
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_sikkim_districts.obj",
+   "nodeId": "state.sikkim",
+   "level": "district-plates",
+   "lod": 0,
+   "subObjects": 4,
+   "triangles": 392
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_tamil_nadu_districts.obj",
+   "nodeId": "state.tamil_nadu",
+   "level": "district-plates",
+   "lod": 0,
+   "subObjects": 32,
+   "triangles": 4268
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_tripura_districts.obj",
+   "nodeId": "state.tripura",
+   "level": "district-plates",
+   "lod": 0,
+   "subObjects": 4,
+   "triangles": 414
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_uttar_pradesh_districts.obj",
+   "nodeId": "state.uttar_pradesh",
+   "level": "district-plates",
+   "lod": 0,
+   "subObjects": 71,
+   "triangles": 8852
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_uttarakhand_districts.obj",
+   "nodeId": "state.uttarakhand",
+   "level": "district-plates",
+   "lod": 0,
+   "subObjects": 13,
+   "triangles": 1516
+  },
+  {
+   "path": "Assets/Generated/Meshes/state_west_bengal_districts.obj",
+   "nodeId": "state.west_bengal",
+   "level": "district-plates",
+   "lod": 0,
+   "subObjects": 19,
+   "triangles": 3002
+  }
+ ]
+}

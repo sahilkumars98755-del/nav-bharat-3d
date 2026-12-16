@@ -1,0 +1,154 @@
+{
+ "projection": {
+  "lat0": 22.0,
+  "lon0": 79.0,
+  "mPerDegLat": 110574.0,
+  "mPerDegLon": 103214.10669037477
+ },
+ "palette": {
+  "1": {
+   "name": "Andaman & Nicobar Island",
+   "nodeId": "state.andaman_nicobar_island"
+  },
+  "2": {
+   "name": "Andhra Pradesh",
+   "nodeId": "state.andhra_pradesh"
+  },
+  "3": {
+   "name": "Arunanchal Pradesh",
+   "nodeId": "state.arunanchal_pradesh"
+  },
+  "4": {
+   "name": "Assam",
+   "nodeId": "state.assam"
+  },
+  "5": {
+   "name": "Bihar",
+   "nodeId": "state.bihar"
+  },
+  "6": {
+   "name": "Chandigarh",
+   "nodeId": "state.chandigarh"
+  },
+  "7": {
+   "name": "Chhattisgarh",
+   "nodeId": "state.chhattisgarh"
+  },
+  "8": {
+   "name": "Dadara & Nagar Havelli",
+   "nodeId": "state.dadara_nagar_havelli"
+  },
+  "9": {
+   "name": "Daman & Diu",
+   "nodeId": "state.daman_diu"
+  },
+  "10": {
+   "name": "Goa",
+   "nodeId": "state.goa"
+  },
+  "11": {
+   "name": "Gujarat",
+   "nodeId": "state.gujarat"
+  },
+  "12": {
+   "name": "Haryana",
+   "nodeId": "state.haryana"
+  },
+  "13": {
+   "name": "Himachal Pradesh",
+   "nodeId": "state.himachal_pradesh"
+  },
+  "14": {
+   "name": "Jammu & Kashmir",
+   "nodeId": "state.jammu_kashmir"
+  },
+  "15": {
+   "name": "Jharkhand",
+   "nodeId": "state.jharkhand"
+  },
+  "16": {
+   "name": "Karnataka",
+   "nodeId": "state.karnataka"
+  },
+  "17": {
+   "name": "Kerala",
+   "nodeId": "state.kerala"
+  },
+  "18": {
+   "name": "Lakshadweep",
+   "nodeId": "state.lakshadweep"
+  },
+  "19": {
+   "name": "Madhya Pradesh",
+   "nodeId": "state.madhya_pradesh"
+  },
+  "20": {
+   "name": "Maharashtra",
+   "nodeId": "state.maharashtra"
+  },
+  "21": {
+   "name": "Manipur",
+   "nodeId": "state.manipur"
+  },
+  "22": {
+   "name": "Meghalaya",
+   "nodeId": "state.meghalaya"
+  },
+  "23": {
+   "name": "Mizoram",
+   "nodeId": "state.mizoram"
+  },
+  "24": {
+   "name": "NCT of Delhi",
+   "nodeId": "state.nct_of_delhi"
+  },
+  "25": {
+   "name": "Nagaland",
+   "nodeId": "state.nagaland"
+  },
+  "26": {
+   "name": "Odisha",
+   "nodeId": "state.odisha"
+  },
+  "27": {
+   "name": "Puducherry",
+   "nodeId": "state.puducherry"
+  },
+  "28": {
+   "name": "Punjab",
+   "nodeId": "state.punjab"
+  },
+  "29": {
+   "name": "Rajasthan",
+   "nodeId": "state.rajasthan"
+  },
+  "30": {
+   "name": "Sikkim",
+   "nodeId": "state.sikkim"
+  },
+  "31": {
+   "name": "Tamil Nadu",
+   "nodeId": "state.tamil_nadu"
+  },
+  "32": {
+   "name": "Telangana",
+   "nodeId": "state.telangana"
+  },
+  "33": {
+   "name": "Tripura",
+   "nodeId": "state.tripura"
+  },
+  "34": {
+   "name": "Uttar Pradesh",
+   "nodeId": "state.uttar_pradesh"
+  },
+  "35": {
+   "name": "Uttarakhand",
+   "nodeId": "state.uttarakhand"
+  },
+  "36": {
+   "name": "West Bengal",
+   "nodeId": "state.west_bengal"
+  }
+ }
+}

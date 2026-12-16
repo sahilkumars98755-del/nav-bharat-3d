@@ -1,0 +1,16 @@
+{
+  "_warning": "SYNTHETIC TEST GEOMETRY. These are invented rectangles used only to exercise the pipeline without a network. They are NOT the boundaries of any real place. Never ship a build made with --offline.",
+  "type": "FeatureCollection",
+  "features": [
+    {"type": "Feature", "properties": {"ST_NM": "Testland North", "ST_CEN_CD": "90", "DISTRICT": "Alpha", "DIST_CEN_CD": "901", "SUBDISTRICT": "Alpha East", "SUB_DIS_CEN_CD": "9011"},
+     "geometry": {"type": "Polygon", "coordinates": [[[76.0, 27.0], [79.0, 27.0], [79.0, 30.0], [76.0, 30.0], [76.0, 27.0]]]}},
+    {"type": "Feature", "properties": {"ST_NM": "Testland North", "ST_CEN_CD": "90", "DISTRICT": "Beta", "DIST_CEN_CD": "902", "SUBDISTRICT": "Beta West", "SUB_DIS_CEN_CD": "9021"},
+     "geometry": {"type": "Polygon", "coordinates": [[[79.0, 27.0], [82.0, 27.0], [82.0, 30.0], [79.0, 30.0], [79.0, 27.0]]]}},
+    {"type": "Feature", "properties": {"ST_NM": "Testland South", "ST_CEN_CD": "91", "DISTRICT": "Gamma", "DIST_CEN_CD": "911", "SUBDISTRICT": "Gamma North", "SUB_DIS_CEN_CD": "9111"},
+     "geometry": {"type": "Polygon", "coordinates": [[[76.0, 24.0], [79.0, 24.0], [79.0, 26.5], [76.0, 26.5], [76.0, 24.0]]]}},
+    {"type": "Feature", "properties": {"ST_NM": "Testland South", "ST_CEN_CD": "91", "DISTRICT": "Delta", "DIST_CEN_CD": "912", "SUBDISTRICT": "Delta South", "SUB_DIS_CEN_CD": "9121"},
+     "geometry": {"type": "MultiPolygon", "coordinates": [[[[79.0, 24.0], [82.0, 24.0], [82.0, 26.5], [79.0, 26.5], [79.0, 24.0]]], [[[83.0, 24.5], [84.0, 24.5], [84.0, 25.5], [83.0, 25.5], [83.0, 24.5]]]]}},
+    {"type": "Feature", "properties": {"ST_NM": "Testland Island", "ST_CEN_CD": "92", "DISTRICT": "Epsilon", "DIST_CEN_CD": "921", "SUBDISTRICT": "Epsilon", "SUB_DIS_CEN_CD": "9211"},
+     "geometry": {"type": "Polygon", "coordinates": [[[72.0, 18.0], [73.0, 18.0], [73.0, 19.0], [72.0, 19.0], [72.0, 18.0]]]}}
+  ]
+}

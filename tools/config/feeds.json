@@ -1,0 +1,90 @@
+{
+  "_comment": "Live + historical sources. Feeds are polled at BUILD time, never at runtime. URLs may rot; --offline uses fixtures/sample_feed.xml and the pipeline still completes. Verified reachable from the build sandbox on 2026-12-16: TOI (top, India, Delhi, Bengaluru, City) and The Hindu national. NDTV, GNT, GDELT, Indian Express, HT, Scroll and Down To Earth were refused by that network's proxy -- they may well work from your machine; dead feeds are skipped, never fatal.",
+  "sources": [
+    {
+      "id": "toi",
+      "name": "Times of India",
+      "weight": 1.0,
+      "kind": "rss",
+      "urls": [
+        "https://timesofindia.indiatimes.com/rssfeedstopstories.cms",
+        "https://timesofindia.indiatimes.com/rssfeeds/-2128936835.cms"
+      ]
+    },
+    {
+      "id": "ndtv",
+      "name": "NDTV",
+      "weight": 1.0,
+      "kind": "rss",
+      "urls": [
+        "https://feeds.feedburner.com/ndtvnews-top-stories",
+        "https://feeds.feedburner.com/ndtvnews-india-news"
+      ]
+    },
+    {
+      "id": "gnt",
+      "name": "Good News Today",
+      "weight": 0.8,
+      "kind": "rss",
+      "urls": [
+        "https://www.goodnewstoday.com/feed",
+        "https://www.goodnewstoday.com/rss"
+      ]
+    },
+    {
+      "id": "toi_delhi",
+      "name": "Times of India (Delhi)",
+      "weight": 1.0,
+      "kind": "rss",
+      "urls": [
+        "https://timesofindia.indiatimes.com/rssfeeds/1898055.cms"
+      ]
+    },
+    {
+      "id": "toi_bengaluru",
+      "name": "Times of India (Bengaluru)",
+      "weight": 1.0,
+      "kind": "rss",
+      "urls": [
+        "https://timesofindia.indiatimes.com/rssfeeds/2950623.cms"
+      ]
+    },
+    {
+      "id": "toi_city",
+      "name": "Times of India (City)",
+      "weight": 1.0,
+      "kind": "rss",
+      "urls": [
+        "https://timesofindia.indiatimes.com/rssfeeds/-2128838597.cms"
+      ]
+    },
+    {
+      "id": "thehindu",
+      "name": "The Hindu (National)",
+      "weight": 1.0,
+      "kind": "rss",
+      "urls": [
+        "https://www.thehindu.com/news/national/feeder/default.rss"
+      ]
+    }
+  ],
+  "historical": {
+    "provider": "gdelt",
+    "endpoint": "https://api.gdeltproject.org/api/v2/doc/doc",
+    "defaultWindow": {
+      "from": "2015-01-01",
+      "to": "2026-12-31"
+    },
+    "maxRecordsPerQuery": 250,
+    "queries": {
+      "FLOODING": "flood india",
+      "AIR_POLLUTION": "air quality india",
+      "WATER_CRISIS": "water shortage india",
+      "TRAFFIC": "traffic congestion india",
+      "POTHOLES": "potholes road india",
+      "WASTE_MANAGEMENT": "garbage waste india",
+      "JUDICIAL_BACKLOG": "court pendency india",
+      "POWER_OUTAGE": "power outage india"
+    }
+  }
+}

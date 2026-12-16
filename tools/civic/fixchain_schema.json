@@ -1,0 +1,62 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Nav-Bharat 3D fix chain",
+  "type": "object",
+  "required": ["schemaVersion", "chains"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "chains": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "trigger", "steps", "resolution"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^chain\\.[a-z0-9_]+\\.[a-z0-9_]+$"},
+          "title": {"type": "string"},
+          "trigger": {
+            "type": "object",
+            "required": ["kind"],
+            "properties": {
+              "kind": {"enum": ["problem", "habit"]},
+              "problemType": {"type": "string"},
+              "habitType": {"type": "string"}
+            }
+          },
+          "estimatedSec": {"type": "number"},
+          "steps": {
+            "type": "array",
+            "minItems": 4,
+            "items": {
+              "type": "object",
+              "required": ["id", "phase", "actor", "label", "durationSec", "anim", "emits"],
+              "properties": {
+                "id": {"type": "string"},
+                "phase": {"enum": ["DETECT", "CLASSIFY", "DECIDE", "NUDGE", "DEPLOY", "ACT",
+                                   "VERIFY", "LEDGER"]},
+                "actor": {"enum": ["SENSOR", "DRONE", "BOLLARD", "PAVER", "NUDGE", "QUEUE",
+                                   "VERIFIER"]},
+                "label": {"type": "string", "maxLength": 160},
+                "durationSec": {"type": "number", "minimum": 0.2, "maximum": 30},
+                "anim": {"type": "string"},
+                "evidence": {"type": "string"},
+                "emits": {"type": "string"}
+              }
+            }
+          },
+          "resolution": {
+            "type": "object",
+            "required": ["requires", "metric", "before", "after"],
+            "properties": {
+              "requires": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+              "metric": {"type": "string"},
+              "before": {"type": "number"},
+              "after": {"type": "number"},
+              "unit": {"type": "string"}
+            }
+          }
+        }
+      }
+    }
+  }
+}

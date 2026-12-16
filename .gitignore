@@ -1,0 +1,24 @@
+.venv/
+__pycache__/
+*.pyc
+tools/.cache/
+tools/out/
+unity/Library/
+unity/Temp/
+unity/Logs/
+unity/obj/
+unity/Builds/
+unity/*.csproj
+unity/*.sln
+observer/out/
+*.zip
+
+# Generated content is reproducible from tools/; only the small manifests are tracked.
+unity/Assets/Generated/Textures/
+unity/Assets/Generated/Meshes/
+unity/Assets/StreamingAssets/hierarchy.json
+unity/Assets/StreamingAssets/problem_events.jsonl
+unity/Assets/StreamingAssets/fixchains.json
+unity/Assets/StreamingAssets/fixchain_coverage.json
+unity/Assets/StreamingAssets/*.report.json
+unity/Assets/Resources/

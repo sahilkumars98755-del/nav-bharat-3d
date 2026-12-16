@@ -1,0 +1,54 @@
+{
+  "_comment": "2019-vintage administrative boundaries from datta07/INDIAN-SHAPEFILES (GeoJSON, WGS84, MIT-style public data). Carries Telangana and the post-2019 J&K split, unlike the Census 2011 layer. Fallbacks are the older datameet files.",
+  "state": {
+    "candidates": [
+      "https://raw.githubusercontent.com/datta07/INDIAN-SHAPEFILES/master/INDIA/INDIA_STATES.geojson"
+    ],
+    "nameKeys": [
+      "STNAME",
+      "ST_NM"
+    ],
+    "codeKeys": [
+      "STCODE11",
+      "State_LGD"
+    ]
+  },
+  "district": {
+    "candidates": [
+      "https://raw.githubusercontent.com/datta07/INDIAN-SHAPEFILES/master/INDIA/INDIA_DISTRICTS.geojson"
+    ],
+    "nameKeys": [
+      "district",
+      "DISTRICT"
+    ],
+    "parentNameKeys": [
+      "state",
+      "ST_NM"
+    ],
+    "codeKeys": [
+      "dist_code",
+      "DT_CEN_CD"
+    ]
+  },
+  "subdistrict": {
+    "candidates": [
+      "https://raw.githubusercontent.com/datta07/INDIAN-SHAPEFILES/master/INDIA/INDIAN_SUB_DISTRICTS.geojson"
+    ],
+    "nameKeys": [
+      "sdtname",
+      "SUBDISTRICT"
+    ],
+    "parentNameKeys": [
+      "dtname",
+      "DISTRICT"
+    ],
+    "grandParentNameKeys": [
+      "stname",
+      "ST_NM"
+    ],
+    "codeKeys": [
+      "sdtcode11",
+      "Subdt_LGD"
+    ]
+  }
+}

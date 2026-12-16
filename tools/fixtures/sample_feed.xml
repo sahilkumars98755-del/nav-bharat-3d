@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SYNTHETIC FIXTURE DATA. Invented headlines for pipeline tests. Not real articles, not real
+     quotes, and not attributed to any real outlet. Never ship a build seeded from this file. -->
+<rss version="2.0">
+  <channel>
+    <title>Fixture Wire (synthetic test data)</title>
+    <link>https://example.invalid/fixture</link>
+    <description>Test items exercising each problem class</description>
+    <item><title>[FIXTURE] Waterlogging in Alpha after heavy rain</title>
+      <description>Drain overflow left roads flooded in Alpha district; commuters stranded for hours.</description>
+      <link>https://example.invalid/f1</link><guid>fixture-1</guid>
+      <pubDate>Mon, 14 Jul 2026 06:00:00 GMT</pubDate></item>
+    <item><title>[FIXTURE] Potholes damage two-wheelers on Beta main road</title>
+      <description>Residents of Beta report cratered road surface and road repair delays.</description>
+      <link>https://example.invalid/f2</link><guid>fixture-2</guid>
+      <pubDate>Mon, 14 Jul 2026 07:30:00 GMT</pubDate></item>
+    <item><title>[FIXTURE] Air quality index slips to severe in Gamma</title>
+      <description>PM2.5 and PM10 levels rise; smog reduces visibility across Gamma.</description>
+      <link>https://example.invalid/f3</link><guid>fixture-3</guid>
+      <pubDate>Sun, 13 Jul 2026 04:15:00 GMT</pubDate></item>
+    <item><title>[FIXTURE] Garbage dump catches fire in Delta</title>
+      <description>Open burning of waste at the landfill raises smoke concerns; solid waste segregation absent.</description>
+      <link>https://example.invalid/f4</link><guid>fixture-4</guid>
+      <pubDate>Sun, 13 Jul 2026 09:45:00 GMT</pubDate></item>
+    <item><title>[FIXTURE] Water shortage forces tanker supply in Epsilon</title>
+      <description>Borewell dried up; municipal water rationing begins across Epsilon.</description>
+      <link>https://example.invalid/f5</link><guid>fixture-5</guid>
+      <pubDate>Sat, 12 Jul 2026 05:00:00 GMT</pubDate></item>
+    <item><title>[FIXTURE] Traffic congestion at Alpha junction after road closed</title>
+      <description>Gridlock for three hours; diversion announced for commuters.</description>
+      <link>https://example.invalid/f6</link><guid>fixture-6</guid>
+      <pubDate>Sat, 12 Jul 2026 11:20:00 GMT</pubDate></item>
+    <item><title>[FIXTURE] Pending cases backlog grows in Beta courts</title>
+      <description>Judicial backlog and adjourned hearings leave undertrial prisoners waiting.</description>
+      <link>https://example.invalid/f7</link><guid>fixture-7</guid>
+      <pubDate>Fri, 11 Jul 2026 08:10:00 GMT</pubDate></item>
+    <item><title>[FIXTURE] Stray dog menace escalates in Gamma ward 4</title>
+      <description>Dog bite cases rise; residents demand sterilisation drive.</description>
+      <link>https://example.invalid/f8</link><guid>fixture-8</guid>
+      <pubDate>Fri, 11 Jul 2026 12:00:00 GMT</pubDate></item>
+    <item><title>[FIXTURE] Power cut disrupts water pumping in Delta</title>
+      <description>Electricity supply disrupted for nine hours; grid failure blamed.</description>
+      <link>https://example.invalid/f9</link><guid>fixture-9</guid>
+      <pubDate>Thu, 10 Jul 2026 15:40:00 GMT</pubDate></item>
+    <item><title>[FIXTURE] Dengue cases rise in Epsilon after monsoon</title>
+      <description>Vector-borne outbreak concerns; hospital bed shortage reported.</description>
+      <link>https://example.invalid/f10</link><guid>fixture-10</guid>
+      <pubDate>Thu, 10 Jul 2026 16:05:00 GMT</pubDate></item>
+  </channel>
+</rss>

@@ -1,0 +1,6 @@
+# Core pipeline. Deliberately small: no GDAL, no shapely, no scipy.
+numpy>=1.26
+pillow>=10.0
+# Optional, only needed for live news ingestion (fixtures work without them):
+# requests>=2.31
+# feedparser>=6.0

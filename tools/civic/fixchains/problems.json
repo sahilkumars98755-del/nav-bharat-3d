@@ -1,0 +1,1157 @@
+{
+ "schemaVersion": 1,
+ "chains": [
+  {
+   "id": "chain.flooding.v1",
+   "title": "Monsoon street flooding",
+   "trigger": {
+    "kind": "problem",
+    "problemType": "FLOODING"
+   },
+   "estimatedSec": 16.6,
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "DETECT",
+     "actor": "SENSOR",
+     "label": "Drain-headwall level sensor trips at 240 mm",
+     "durationSec": 1.6,
+     "anim": "sensor.ping",
+     "emits": "detect",
+     "evidence": "water_level_mm"
+    },
+    {
+     "id": "s2",
+     "phase": "CLASSIFY",
+     "actor": "SENSOR",
+     "label": "Inflow model separates rainfall surge from a blocked outfall",
+     "durationSec": 1.8,
+     "anim": "sensor.scan",
+     "emits": "classify",
+     "evidence": "inflow_m3s"
+    },
+    {
+     "id": "s3",
+     "phase": "DECIDE",
+     "actor": "QUEUE",
+     "label": "Pump allocation and crew dispatch computed against the ward drainage graph",
+     "durationSec": 2.0,
+     "anim": "decision.grid",
+     "emits": "decide"
+    },
+    {
+     "id": "s4",
+     "phase": "NUDGE",
+     "actor": "NUDGE",
+     "label": "Phones in the 400 m cell get a low-road alert and two alternate routes",
+     "durationSec": 1.4,
+     "anim": "nudge.broadcast",
+     "emits": "nudge"
+    },
+    {
+     "id": "s5",
+     "phase": "DEPLOY",
+     "actor": "DRONE",
+     "label": "Survey drone maps standing-water depth across the low lane",
+     "durationSec": 2.6,
+     "anim": "drone.flyover",
+     "emits": "deploy"
+    },
+    {
+     "id": "s6",
+     "phase": "ACT",
+     "actor": "PAVER",
+     "label": "Pump truck draws the basin down while a permeable strip is cut into the verge",
+     "durationSec": 4.2,
+     "anim": "paver.sweep",
+     "emits": "act"
+    },
+    {
+     "id": "s7",
+     "phase": "VERIFY",
+     "actor": "VERIFIER",
+     "label": "The same sensor must read under 20 mm before the chain can close",
+     "durationSec": 2.2,
+     "anim": "verify.pass",
+     "emits": "verify",
+     "evidence": "water_level_mm"
+    },
+    {
+     "id": "s8",
+     "phase": "LEDGER",
+     "actor": "VERIFIER",
+     "label": "Before/after pair signed and appended to the civic ledger",
+     "durationSec": 0.8,
+     "anim": "ledger.write",
+     "emits": "ledger"
+    }
+   ],
+   "resolution": {
+    "requires": [
+     "s1",
+     "s7"
+    ],
+    "metric": "water_level_mm",
+    "before": 240,
+    "after": 20,
+    "unit": "mm"
+   }
+  },
+  {
+   "id": "chain.air_pollution.v1",
+   "title": "Air quality spike",
+   "trigger": {
+    "kind": "problem",
+    "problemType": "AIR_POLLUTION"
+   },
+   "estimatedSec": 16.5,
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "DETECT",
+     "actor": "SENSOR",
+     "label": "Reference-grade PM2.5 node crosses 180 ug/m3",
+     "durationSec": 1.5,
+     "anim": "sensor.ping",
+     "emits": "detect",
+     "evidence": "pm25_ugm3"
+    },
+    {
+     "id": "s2",
+     "phase": "CLASSIFY",
+     "actor": "SENSOR",
+     "label": "Source apportionment flags construction dust over traffic",
+     "durationSec": 2.0,
+     "anim": "sensor.scan",
+     "emits": "classify",
+     "evidence": "source_share"
+    },
+    {
+     "id": "s3",
+     "phase": "DECIDE",
+     "actor": "QUEUE",
+     "label": "Wind-aware response: suppress at the source, not at the receptor",
+     "durationSec": 1.8,
+     "anim": "decision.grid",
+     "emits": "decide"
+    },
+    {
+     "id": "s4",
+     "phase": "NUDGE",
+     "actor": "NUDGE",
+     "label": "Site gets a dust-control checklist; nearby commuters get a clean-route nudge",
+     "durationSec": 1.6,
+     "anim": "nudge.broadcast",
+     "emits": "nudge"
+    },
+    {
+     "id": "s5",
+     "phase": "DEPLOY",
+     "actor": "DRONE",
+     "label": "Mist cannon and sensor drone reposition to the plume edge",
+     "durationSec": 2.8,
+     "anim": "drone.flyover",
+     "emits": "deploy"
+    },
+    {
+     "id": "s6",
+     "phase": "ACT",
+     "actor": "DRONE",
+     "label": "Water-mist curtain runs while the site's dust screens are raised",
+     "durationSec": 3.6,
+     "anim": "drone.spray",
+     "emits": "act"
+    },
+    {
+     "id": "s7",
+     "phase": "VERIFY",
+     "actor": "VERIFIER",
+     "label": "PM2.5 must fall below 60 ug/m3 and hold for ten minutes",
+     "durationSec": 2.4,
+     "anim": "verify.pass",
+     "emits": "verify",
+     "evidence": "pm25_ugm3"
+    },
+    {
+     "id": "s8",
+     "phase": "LEDGER",
+     "actor": "VERIFIER",
+     "label": "Before/after pair signed and appended to the civic ledger",
+     "durationSec": 0.8,
+     "anim": "ledger.write",
+     "emits": "ledger"
+    }
+   ],
+   "resolution": {
+    "requires": [
+     "s1",
+     "s7"
+    ],
+    "metric": "pm25_ugm3",
+    "before": 180,
+    "after": 60,
+    "unit": "ug/m3"
+   }
+  },
+  {
+   "id": "chain.potholes.v1",
+   "title": "Pothole on a carriageway",
+   "trigger": {
+    "kind": "problem",
+    "problemType": "POTHOLES"
+   },
+   "estimatedSec": 15.7,
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "DETECT",
+     "actor": "SENSOR",
+     "label": "Bus-mounted accelerometer spike plus a citizen photo cluster",
+     "durationSec": 1.4,
+     "anim": "sensor.ping",
+     "emits": "detect",
+     "evidence": "ride_g"
+    },
+    {
+     "id": "s2",
+     "phase": "CLASSIFY",
+     "actor": "SENSOR",
+     "label": "Depth estimated at 74 mm; classed as a wheel-damage risk",
+     "durationSec": 1.7,
+     "anim": "sensor.scan",
+     "emits": "classify",
+     "evidence": "pothole_mm"
+    },
+    {
+     "id": "s3",
+     "phase": "DECIDE",
+     "actor": "QUEUE",
+     "label": "Patch recipe and a 90-minute traffic window selected",
+     "durationSec": 1.6,
+     "anim": "decision.grid",
+     "emits": "decide"
+    },
+    {
+     "id": "s4",
+     "phase": "NUDGE",
+     "actor": "NUDGE",
+     "label": "Riders are routed around the lane; the reporter gets a ticket number",
+     "durationSec": 1.2,
+     "anim": "nudge.broadcast",
+     "emits": "nudge"
+    },
+    {
+     "id": "s5",
+     "phase": "DEPLOY",
+     "actor": "PAVER",
+     "label": "Paver bot and a cone ring arrive on the closed lane",
+     "durationSec": 2.4,
+     "anim": "paver.deploy",
+     "emits": "deploy"
+    },
+    {
+     "id": "s6",
+     "phase": "ACT",
+     "actor": "PAVER",
+     "label": "Cuts, cleans, primes and lays a hot-mix patch, then rolls it",
+     "durationSec": 4.6,
+     "anim": "paver.sweep",
+     "emits": "act"
+    },
+    {
+     "id": "s7",
+     "phase": "VERIFY",
+     "actor": "VERIFIER",
+     "label": "Surface scan must show flush grade and no edge lip over 6 mm",
+     "durationSec": 2.0,
+     "anim": "verify.pass",
+     "emits": "verify",
+     "evidence": "pothole_mm"
+    },
+    {
+     "id": "s8",
+     "phase": "LEDGER",
+     "actor": "VERIFIER",
+     "label": "Before/after pair signed and appended to the civic ledger",
+     "durationSec": 0.8,
+     "anim": "ledger.write",
+     "emits": "ledger"
+    }
+   ],
+   "resolution": {
+    "requires": [
+     "s1",
+     "s7"
+    ],
+    "metric": "pothole_mm",
+    "before": 74,
+    "after": 0,
+    "unit": "mm"
+   }
+  },
+  {
+   "id": "chain.traffic.v1",
+   "title": "Junction gridlock",
+   "trigger": {
+    "kind": "problem",
+    "problemType": "TRAFFIC"
+   },
+   "estimatedSec": 16.1,
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "DETECT",
+     "actor": "SENSOR",
+     "label": "Camera queue length exceeds 220 m on two approaches",
+     "durationSec": 1.5,
+     "anim": "sensor.ping",
+     "emits": "detect",
+     "evidence": "queue_m"
+    },
+    {
+     "id": "s2",
+     "phase": "CLASSIFY",
+     "actor": "SENSOR",
+     "label": "Bottleneck isolated to a blocked right-turn pocket",
+     "durationSec": 1.8,
+     "anim": "sensor.scan",
+     "emits": "classify",
+     "evidence": "blocked_lanes"
+    },
+    {
+     "id": "s3",
+     "phase": "DECIDE",
+     "actor": "QUEUE",
+     "label": "Signal plan re-timed and the pocket reopened in the model first",
+     "durationSec": 2.0,
+     "anim": "decision.grid",
+     "emits": "decide"
+    },
+    {
+     "id": "s4",
+     "phase": "NUDGE",
+     "actor": "NUDGE",
+     "label": "Routing shifts 30% of demand to a parallel corridor",
+     "durationSec": 1.6,
+     "anim": "nudge.broadcast",
+     "emits": "nudge"
+    },
+    {
+     "id": "s5",
+     "phase": "DEPLOY",
+     "actor": "BOLLARD",
+     "label": "Retractable bollards clear the pocket of parked vehicles",
+     "durationSec": 2.2,
+     "anim": "bollard.rise",
+     "emits": "deploy"
+    },
+    {
+     "id": "s6",
+     "phase": "ACT",
+     "actor": "SENSOR",
+     "label": "Adaptive signal runs the new plan for four cycles",
+     "durationSec": 4.0,
+     "anim": "signal.cycle",
+     "emits": "act"
+    },
+    {
+     "id": "s7",
+     "phase": "VERIFY",
+     "actor": "VERIFIER",
+     "label": "Queue must drop under 90 m on both approaches",
+     "durationSec": 2.2,
+     "anim": "verify.pass",
+     "emits": "verify",
+     "evidence": "queue_m"
+    },
+    {
+     "id": "s8",
+     "phase": "LEDGER",
+     "actor": "VERIFIER",
+     "label": "Before/after pair signed and appended to the civic ledger",
+     "durationSec": 0.8,
+     "anim": "ledger.write",
+     "emits": "ledger"
+    }
+   ],
+   "resolution": {
+    "requires": [
+     "s1",
+     "s7"
+    ],
+    "metric": "queue_m",
+    "before": 220,
+    "after": 90,
+    "unit": "m"
+   }
+  },
+  {
+   "id": "chain.water_crisis.v1",
+   "title": "Ward water shortage",
+   "trigger": {
+    "kind": "problem",
+    "problemType": "WATER_CRISIS"
+   },
+   "estimatedSec": 16.6,
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "DETECT",
+     "actor": "SENSOR",
+     "label": "Pressure at three hydrants falls below 0.8 bar",
+     "durationSec": 1.6,
+     "anim": "sensor.ping",
+     "emits": "detect",
+     "evidence": "pressure_bar"
+    },
+    {
+     "id": "s2",
+     "phase": "CLASSIFY",
+     "actor": "SENSOR",
+     "label": "Model splits the deficit into 60% leakage and 40% demand",
+     "durationSec": 2.0,
+     "anim": "sensor.scan",
+     "emits": "classify",
+     "evidence": "leak_share"
+    },
+    {
+     "id": "s3",
+     "phase": "DECIDE",
+     "actor": "QUEUE",
+     "label": "Repair crew to the top leak, tanker to the school cluster",
+     "durationSec": 1.8,
+     "anim": "decision.grid",
+     "emits": "decide"
+    },
+    {
+     "id": "s4",
+     "phase": "NUDGE",
+     "actor": "NUDGE",
+     "label": "Households get a two-hour fill window and a leak-report prompt",
+     "durationSec": 1.4,
+     "anim": "nudge.broadcast",
+     "emits": "nudge"
+    },
+    {
+     "id": "s5",
+     "phase": "DEPLOY",
+     "actor": "DRONE",
+     "label": "Acoustic leak drone walks the main at night",
+     "durationSec": 2.6,
+     "anim": "drone.flyover",
+     "emits": "deploy"
+    },
+    {
+     "id": "s6",
+     "phase": "ACT",
+     "actor": "PAVER",
+     "label": "Crew cuts and re-sleeves the failed joint; the tanker tops the cluster",
+     "durationSec": 4.4,
+     "anim": "paver.sweep",
+     "emits": "act"
+    },
+    {
+     "id": "s7",
+     "phase": "VERIFY",
+     "actor": "VERIFIER",
+     "label": "Hydrant pressure must recover above 1.6 bar",
+     "durationSec": 2.0,
+     "anim": "verify.pass",
+     "emits": "verify",
+     "evidence": "pressure_bar"
+    },
+    {
+     "id": "s8",
+     "phase": "LEDGER",
+     "actor": "VERIFIER",
+     "label": "Before/after pair signed and appended to the civic ledger",
+     "durationSec": 0.8,
+     "anim": "ledger.write",
+     "emits": "ledger"
+    }
+   ],
+   "resolution": {
+    "requires": [
+     "s1",
+     "s7"
+    ],
+    "metric": "pressure_bar",
+    "before": 0.8,
+    "after": 1.6,
+    "unit": "bar"
+   }
+  },
+  {
+   "id": "chain.waste_management.v1",
+   "title": "Overflowing waste point",
+   "trigger": {
+    "kind": "problem",
+    "problemType": "WASTE_MANAGEMENT"
+   },
+   "estimatedSec": 15.2,
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "DETECT",
+     "actor": "SENSOR",
+     "label": "Bin fill sensor reads 96% and the lid has been open six hours",
+     "durationSec": 1.4,
+     "anim": "sensor.ping",
+     "emits": "detect",
+     "evidence": "bin_fill_pct"
+    },
+    {
+     "id": "s2",
+     "phase": "CLASSIFY",
+     "actor": "SENSOR",
+     "label": "Image model finds mixed waste: segregation failed upstream",
+     "durationSec": 1.8,
+     "anim": "sensor.scan",
+     "emits": "classify",
+     "evidence": "contamination_pct"
+    },
+    {
+     "id": "s3",
+     "phase": "DECIDE",
+     "actor": "QUEUE",
+     "label": "Collection route re-sequenced; the ward's second bin is diverted",
+     "durationSec": 1.6,
+     "anim": "decision.grid",
+     "emits": "decide"
+    },
+    {
+     "id": "s4",
+     "phase": "NUDGE",
+     "actor": "NUDGE",
+     "label": "Households get a segregation reminder tied to their next pickup",
+     "durationSec": 1.3,
+     "anim": "nudge.broadcast",
+     "emits": "nudge"
+    },
+    {
+     "id": "s5",
+     "phase": "DEPLOY",
+     "actor": "DRONE",
+     "label": "Compactor van rerouted; drone confirms the access lane is clear",
+     "durationSec": 2.4,
+     "anim": "drone.flyover",
+     "emits": "deploy"
+    },
+    {
+     "id": "s6",
+     "phase": "ACT",
+     "actor": "PAVER",
+     "label": "Bin emptied, point washed, segregated bins relabelled",
+     "durationSec": 3.8,
+     "anim": "paver.sweep",
+     "emits": "act"
+    },
+    {
+     "id": "s7",
+     "phase": "VERIFY",
+     "actor": "VERIFIER",
+     "label": "Fill must read under 15% and contamination under 10%",
+     "durationSec": 2.1,
+     "anim": "verify.pass",
+     "emits": "verify",
+     "evidence": "bin_fill_pct"
+    },
+    {
+     "id": "s8",
+     "phase": "LEDGER",
+     "actor": "VERIFIER",
+     "label": "Before/after pair signed and appended to the civic ledger",
+     "durationSec": 0.8,
+     "anim": "ledger.write",
+     "emits": "ledger"
+    }
+   ],
+   "resolution": {
+    "requires": [
+     "s1",
+     "s7"
+    ],
+    "metric": "bin_fill_pct",
+    "before": 96,
+    "after": 15,
+    "unit": "%"
+   }
+  },
+  {
+   "id": "chain.water_pollution.v1",
+   "title": "Contaminated water body",
+   "trigger": {
+    "kind": "problem",
+    "problemType": "WATER_POLLUTION"
+   },
+   "estimatedSec": 16.3,
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "DETECT",
+     "actor": "SENSOR",
+     "label": "Dissolved-oxygen probe reads 2.1 mg/L at the outfall",
+     "durationSec": 1.5,
+     "anim": "sensor.ping",
+     "emits": "detect",
+     "evidence": "do_mgl"
+    },
+    {
+     "id": "s2",
+     "phase": "CLASSIFY",
+     "actor": "SENSOR",
+     "label": "Effluent signature matches an untreated discharge",
+     "durationSec": 1.9,
+     "anim": "sensor.scan",
+     "emits": "classify",
+     "evidence": "effluent_index"
+    },
+    {
+     "id": "s3",
+     "phase": "DECIDE",
+     "actor": "QUEUE",
+     "label": "Isolate the outfall, dose the reach, notify the operator",
+     "durationSec": 1.8,
+     "anim": "decision.grid",
+     "emits": "decide"
+    },
+    {
+     "id": "s4",
+     "phase": "NUDGE",
+     "actor": "NUDGE",
+     "label": "Operator gets a remediation window; riverside walkers get a health notice",
+     "durationSec": 1.4,
+     "anim": "nudge.broadcast",
+     "emits": "nudge"
+    },
+    {
+     "id": "s5",
+     "phase": "DEPLOY",
+     "actor": "DRONE",
+     "label": "Skimmer drone and aeration raft deploy upstream of the bathing ghat",
+     "durationSec": 2.7,
+     "anim": "drone.flyover",
+     "emits": "deploy"
+    },
+    {
+     "id": "s6",
+     "phase": "ACT",
+     "actor": "DRONE",
+     "label": "Surface skimming plus aeration for twenty minutes",
+     "durationSec": 4.0,
+     "anim": "drone.spray",
+     "emits": "act"
+    },
+    {
+     "id": "s7",
+     "phase": "VERIFY",
+     "actor": "VERIFIER",
+     "label": "DO must recover above 5 mg/L at the same probe",
+     "durationSec": 2.2,
+     "anim": "verify.pass",
+     "emits": "verify",
+     "evidence": "do_mgl"
+    },
+    {
+     "id": "s8",
+     "phase": "LEDGER",
+     "actor": "VERIFIER",
+     "label": "Before/after pair signed and appended to the civic ledger",
+     "durationSec": 0.8,
+     "anim": "ledger.write",
+     "emits": "ledger"
+    }
+   ],
+   "resolution": {
+    "requires": [
+     "s1",
+     "s7"
+    ],
+    "metric": "do_mgl",
+    "before": 2.1,
+    "after": 5.0,
+    "unit": "mg/L"
+   }
+  },
+  {
+   "id": "chain.power_outage.v1",
+   "title": "Feeder outage",
+   "trigger": {
+    "kind": "problem",
+    "problemType": "POWER_OUTAGE"
+   },
+   "estimatedSec": 15.7,
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "DETECT",
+     "actor": "SENSOR",
+     "label": "Eleven smart meters on one feeder drop out within 40 seconds",
+     "durationSec": 1.5,
+     "anim": "sensor.ping",
+     "emits": "detect",
+     "evidence": "meters_down"
+    },
+    {
+     "id": "s2",
+     "phase": "CLASSIFY",
+     "actor": "SENSOR",
+     "label": "Fault localised to a span between two poles, not a substation trip",
+     "durationSec": 1.9,
+     "anim": "sensor.scan",
+     "emits": "classify",
+     "evidence": "fault_span"
+    },
+    {
+     "id": "s3",
+     "phase": "DECIDE",
+     "actor": "QUEUE",
+     "label": "Backfeed from the ring main; crew dispatched to the span",
+     "durationSec": 1.7,
+     "anim": "decision.grid",
+     "emits": "decide"
+    },
+    {
+     "id": "s4",
+     "phase": "NUDGE",
+     "actor": "NUDGE",
+     "label": "Affected households get an ETA and a cold-chain advisory",
+     "durationSec": 1.3,
+     "anim": "nudge.broadcast",
+     "emits": "nudge"
+    },
+    {
+     "id": "s5",
+     "phase": "DEPLOY",
+     "actor": "DRONE",
+     "label": "Line-inspection drone finds a snapped jumper",
+     "durationSec": 2.5,
+     "anim": "drone.flyover",
+     "emits": "deploy"
+    },
+    {
+     "id": "s6",
+     "phase": "ACT",
+     "actor": "BOLLARD",
+     "label": "Ring main closes; crew replaces the jumper",
+     "durationSec": 3.9,
+     "anim": "bollard.rise",
+     "emits": "act"
+    },
+    {
+     "id": "s7",
+     "phase": "VERIFY",
+     "actor": "VERIFIER",
+     "label": "All eleven meters must report live and at stable voltage",
+     "durationSec": 2.1,
+     "anim": "verify.pass",
+     "emits": "verify",
+     "evidence": "meters_down"
+    },
+    {
+     "id": "s8",
+     "phase": "LEDGER",
+     "actor": "VERIFIER",
+     "label": "Before/after pair signed and appended to the civic ledger",
+     "durationSec": 0.8,
+     "anim": "ledger.write",
+     "emits": "ledger"
+    }
+   ],
+   "resolution": {
+    "requires": [
+     "s1",
+     "s7"
+    ],
+    "metric": "meters_down",
+    "before": 11,
+    "after": 0,
+    "unit": "meters"
+   }
+  },
+  {
+   "id": "chain.public_health.v1",
+   "title": "Vector-borne outbreak signal",
+   "trigger": {
+    "kind": "problem",
+    "problemType": "PUBLIC_HEALTH"
+   },
+   "estimatedSec": 16.9,
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "DETECT",
+     "actor": "SENSOR",
+     "label": "Clinic reports a fever cluster at 3.4x the ward baseline",
+     "durationSec": 1.6,
+     "anim": "sensor.ping",
+     "emits": "detect",
+     "evidence": "cases_index"
+    },
+    {
+     "id": "s2",
+     "phase": "CLASSIFY",
+     "actor": "SENSOR",
+     "label": "Case addresses cluster within 300 m of a stagnant-water site",
+     "durationSec": 2.0,
+     "anim": "sensor.scan",
+     "emits": "classify",
+     "evidence": "hotspot_radius_m"
+    },
+    {
+     "id": "s3",
+     "phase": "DECIDE",
+     "actor": "QUEUE",
+     "label": "Fogging round and a larval survey scheduled together",
+     "durationSec": 1.8,
+     "anim": "decision.grid",
+     "emits": "decide"
+    },
+    {
+     "id": "s4",
+     "phase": "NUDGE",
+     "actor": "NUDGE",
+     "label": "Households get a stagnant-water checklist and a symptom triage prompt",
+     "durationSec": 1.5,
+     "anim": "nudge.broadcast",
+     "emits": "nudge"
+    },
+    {
+     "id": "s5",
+     "phase": "DEPLOY",
+     "actor": "DRONE",
+     "label": "Survey drone maps standing water on rooftops and vacant plots",
+     "durationSec": 2.8,
+     "anim": "drone.flyover",
+     "emits": "deploy"
+    },
+    {
+     "id": "s6",
+     "phase": "ACT",
+     "actor": "DRONE",
+     "label": "Targeted larvicide and fogging on the mapped sites",
+     "durationSec": 4.1,
+     "anim": "drone.spray",
+     "emits": "act"
+    },
+    {
+     "id": "s7",
+     "phase": "VERIFY",
+     "actor": "VERIFIER",
+     "label": "Larval index must fall below 5 per 100 containers",
+     "durationSec": 2.3,
+     "anim": "verify.pass",
+     "emits": "verify",
+     "evidence": "cases_index"
+    },
+    {
+     "id": "s8",
+     "phase": "LEDGER",
+     "actor": "VERIFIER",
+     "label": "Before/after pair signed and appended to the civic ledger",
+     "durationSec": 0.8,
+     "anim": "ledger.write",
+     "emits": "ledger"
+    }
+   ],
+   "resolution": {
+    "requires": [
+     "s1",
+     "s7"
+    ],
+    "metric": "cases_index",
+    "before": 3.4,
+    "after": 0.9,
+    "unit": "x baseline"
+   }
+  },
+  {
+   "id": "chain.heat_stress.v1",
+   "title": "Extreme heat day",
+   "trigger": {
+    "kind": "problem",
+    "problemType": "HEAT_STRESS"
+   },
+   "estimatedSec": 15.6,
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "DETECT",
+     "actor": "SENSOR",
+     "label": "Wet-bulb globe temperature passes 34 C at three street stations",
+     "durationSec": 1.5,
+     "anim": "sensor.ping",
+     "emits": "detect",
+     "evidence": "wbgt_c"
+    },
+    {
+     "id": "s2",
+     "phase": "CLASSIFY",
+     "actor": "SENSOR",
+     "label": "Exposure model flags the market lane and the bus queue",
+     "durationSec": 1.9,
+     "anim": "sensor.scan",
+     "emits": "classify",
+     "evidence": "exposed_people"
+    },
+    {
+     "id": "s3",
+     "phase": "DECIDE",
+     "actor": "QUEUE",
+     "label": "Cooling points and shade deployment chosen by footfall",
+     "durationSec": 1.7,
+     "anim": "decision.grid",
+     "emits": "decide"
+    },
+    {
+     "id": "s4",
+     "phase": "NUDGE",
+     "actor": "NUDGE",
+     "label": "Outdoor workers get a work-rest nudge; residents get the cooling-point map",
+     "durationSec": 1.4,
+     "anim": "nudge.broadcast",
+     "emits": "nudge"
+    },
+    {
+     "id": "s5",
+     "phase": "DEPLOY",
+     "actor": "BOLLARD",
+     "label": "Shade canopies rise over the queue and the market lane",
+     "durationSec": 2.4,
+     "anim": "bollard.rise",
+     "emits": "deploy"
+    },
+    {
+     "id": "s6",
+     "phase": "ACT",
+     "actor": "SENSOR",
+     "label": "Misting runs on a duty cycle; water points open",
+     "durationSec": 3.7,
+     "anim": "signal.cycle",
+     "emits": "act"
+    },
+    {
+     "id": "s7",
+     "phase": "VERIFY",
+     "actor": "VERIFIER",
+     "label": "WBGT under canopy must sit 4 C below the open street",
+     "durationSec": 2.2,
+     "anim": "verify.pass",
+     "emits": "verify",
+     "evidence": "wbgt_c"
+    },
+    {
+     "id": "s8",
+     "phase": "LEDGER",
+     "actor": "VERIFIER",
+     "label": "Before/after pair signed and appended to the civic ledger",
+     "durationSec": 0.8,
+     "anim": "ledger.write",
+     "emits": "ledger"
+    }
+   ],
+   "resolution": {
+    "requires": [
+     "s1",
+     "s7"
+    ],
+    "metric": "wbgt_c",
+    "before": 34.2,
+    "after": 30.1,
+    "unit": "C"
+   }
+  },
+  {
+   "id": "chain.judicial_backlog.v1",
+   "title": "Case pendency",
+   "trigger": {
+    "kind": "problem",
+    "problemType": "JUDICIAL_BACKLOG"
+   },
+   "estimatedSec": 17.1,
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "DETECT",
+     "actor": "SENSOR",
+     "label": "Docket parser flags a case class averaging 1,140 days to disposal",
+     "durationSec": 1.8,
+     "anim": "sensor.ping",
+     "emits": "detect",
+     "evidence": "days_to_disposal"
+    },
+    {
+     "id": "s2",
+     "phase": "CLASSIFY",
+     "actor": "SENSOR",
+     "label": "Two thirds are consentable disputes with no contested facts",
+     "durationSec": 2.1,
+     "anim": "sensor.scan",
+     "emits": "classify",
+     "evidence": "consentable_share"
+    },
+    {
+     "id": "s3",
+     "phase": "DECIDE",
+     "actor": "QUEUE",
+     "label": "Mediation track opened; hearing slots reserved for the contested third",
+     "durationSec": 2.0,
+     "anim": "decision.grid",
+     "emits": "decide"
+    },
+    {
+     "id": "s4",
+     "phase": "NUDGE",
+     "actor": "NUDGE",
+     "label": "Parties get a mediation invite with a same-week slot",
+     "durationSec": 1.5,
+     "anim": "nudge.broadcast",
+     "emits": "nudge"
+    },
+    {
+     "id": "s5",
+     "phase": "DEPLOY",
+     "actor": "QUEUE",
+     "label": "Queue optimiser re-sequences the list around estimated hearing minutes",
+     "durationSec": 2.2,
+     "anim": "queue.optimise",
+     "emits": "deploy"
+    },
+    {
+     "id": "s6",
+     "phase": "ACT",
+     "actor": "QUEUE",
+     "label": "Mediation runs in parallel with the reserved bench time",
+     "durationSec": 4.3,
+     "anim": "queue.run",
+     "emits": "act"
+    },
+    {
+     "id": "s7",
+     "phase": "VERIFY",
+     "actor": "VERIFIER",
+     "label": "Median days-to-disposal for the class must fall below 300",
+     "durationSec": 2.4,
+     "anim": "verify.pass",
+     "emits": "verify",
+     "evidence": "days_to_disposal"
+    },
+    {
+     "id": "s8",
+     "phase": "LEDGER",
+     "actor": "VERIFIER",
+     "label": "Before/after pair signed and appended to the civic ledger",
+     "durationSec": 0.8,
+     "anim": "ledger.write",
+     "emits": "ledger"
+    }
+   ],
+   "resolution": {
+    "requires": [
+     "s1",
+     "s7"
+    ],
+    "metric": "days_to_disposal",
+    "before": 1140,
+    "after": 300,
+    "unit": "days"
+   }
+  },
+  {
+   "id": "chain.stray_animals.v1",
+   "title": "Stray animal menace",
+   "trigger": {
+    "kind": "problem",
+    "problemType": "STRAY_ANIMALS"
+   },
+   "estimatedSec": 15.9,
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "DETECT",
+     "actor": "SENSOR",
+     "label": "Sighting reports cluster at two school gates",
+     "durationSec": 1.4,
+     "anim": "sensor.ping",
+     "emits": "detect",
+     "evidence": "sightings"
+    },
+    {
+     "id": "s2",
+     "phase": "CLASSIFY",
+     "actor": "SENSOR",
+     "label": "Pack size and route mapped from report times",
+     "durationSec": 1.8,
+     "anim": "sensor.scan",
+     "emits": "classify",
+     "evidence": "pack_size"
+    },
+    {
+     "id": "s3",
+     "phase": "DECIDE",
+     "actor": "QUEUE",
+     "label": "Sterilisation round plus a feeding-point relocation",
+     "durationSec": 1.7,
+     "anim": "decision.grid",
+     "emits": "decide"
+    },
+    {
+     "id": "s4",
+     "phase": "NUDGE",
+     "actor": "NUDGE",
+     "label": "Residents get a no-handout nudge and a reporting prompt",
+     "durationSec": 1.3,
+     "anim": "nudge.broadcast",
+     "emits": "nudge"
+    },
+    {
+     "id": "s5",
+     "phase": "DEPLOY",
+     "actor": "DRONE",
+     "label": "Recon drone confirms the route before the catch team arrives",
+     "durationSec": 2.3,
+     "anim": "drone.flyover",
+     "emits": "deploy"
+    },
+    {
+     "id": "s6",
+     "phase": "ACT",
+     "actor": "BOLLARD",
+     "label": "Catch, sterilise, vaccinate, return; feeding point moved off the gate",
+     "durationSec": 4.5,
+     "anim": "bollard.rise",
+     "emits": "act"
+    },
+    {
+     "id": "s7",
+     "phase": "VERIFY",
+     "actor": "VERIFIER",
+     "label": "Sightings at the gates must fall below 2 per week",
+     "durationSec": 2.1,
+     "anim": "verify.pass",
+     "emits": "verify",
+     "evidence": "sightings"
+    },
+    {
+     "id": "s8",
+     "phase": "LEDGER",
+     "actor": "VERIFIER",
+     "label": "Before/after pair signed and appended to the civic ledger",
+     "durationSec": 0.8,
+     "anim": "ledger.write",
+     "emits": "ledger"
+    }
+   ],
+   "resolution": {
+    "requires": [
+     "s1",
+     "s7"
+    ],
+    "metric": "sightings",
+    "before": 14,
+    "after": 2,
+    "unit": "per week"
+   }
+  }
+ ]
+}

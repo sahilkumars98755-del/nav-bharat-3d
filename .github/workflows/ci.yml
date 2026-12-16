@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  python-pipeline:
+    name: Pipeline, classifier and lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install numpy pillow
+          pip install tree_sitter tree_sitter_c_sharp
+      - name: Pipeline smoke test (offline, dev resolution)
+        run: python tools/tests/smoke_test.py
+      - name: News classifier benchmark
+        run: python tools/tests/test_classifier.py
+      - name: C# static validation
+        run: python tools/lint/csharp_check.py --repo .
+      - name: Observer disconnection invariant
+        run: python tools/lint/disconnected_check.py --repo .
+
+  unity-compile:
+    name: Unity 6 URP compile
+    runs-on: ubuntu-latest
+    # Needs a Unity licence in repo secrets. Without one this job is skipped rather than failed,
+    # so forks and PRs from contributors still get the Python checks.
+    if: ${{ secrets.UNITY_LICENSE != '' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/cache@v4
+        with:
+          path: unity/Library
+          key: Library-${{ hashFiles('unity/Assets/**', 'unity/Packages/**') }}
+          restore-keys: Library-
+      - name: Generate content needed to open the project
+        run: |
+          python -m pip install numpy pillow
+          python tools/pipeline.py --profile dev --offline --skip-textures
+      - name: Compile
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          projectPath: unity
+          targetPlatform: Android
+          allowDirtyBuild: true
+          buildMethod: NavBharat.EditorTools.PlayerBuilder.BuildAndroid
